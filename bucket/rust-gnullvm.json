@@ -1,0 +1,40 @@
+{
+    "version": "1.100.1",
+    "description": "A language empowering everyone to build reliable and efficient software. (LLVM toolchain)",
+    "homepage": "https://www.rust-lang.org",
+    "license": "MIT|Apache-2.0",
+    "notes": "Use the rustup package instead for easier management of multiple toolchains, including beta/nightly releases.",
+    "architecture": {
+        "64bit": {
+            "url": "https://static.rust-lang.org/dist/rust-1.100.1-x86_64-pc-windows-gnullvm.msi",
+            "hash": "2a4a0a41aea780a007e09807198dcd80dc664d2ac978db78815de47ac730114e"
+        },
+        "arm64": {
+            "url": "https://static.rust-lang.org/dist/rust-1.100.1-aarch64-pc-windows-gnullvm.msi",
+            "hash": "d6039dd2415142050d6b3b2fbecd189a6f4066cd106fe8b89c6c52b5122b6db3"
+        }
+    },
+    "extract_dir": "Rust",
+    "bin": [
+        "bin\\rustc.exe",
+        "bin\\rustdoc.exe",
+        "bin\\cargo.exe"
+    ],
+    "checkver": {
+        "url": "https://www.rust-lang.org/",
+        "regex": "Version ([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://static.rust-lang.org/dist/rust-$version-x86_64-pc-windows-gnullvm.msi"
+            },
+            "arm64": {
+                "url": "https://static.rust-lang.org/dist/rust-$version-aarch64-pc-windows-gnullvm.msi"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
