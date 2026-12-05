@@ -1,0 +1,36 @@
+{
+    "version": "0.3.0",
+    "description": "Zero-trust local LLM gateway and P2P mesh for AI agents",
+    "homepage": "https://google.github.io/agentmesh/",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/google/agentmesh/releases/download/v0.3.0/agentmesh_Windows_x86_64.zip",
+            "hash": "5d97e42a38ba7ffc16b69a4a3f1cc4fe9df7ecf40fb7e28c7d53cc43acf92fb3"
+        },
+        "arm64": {
+            "url": "https://github.com/google/agentmesh/releases/download/v0.3.0/agentmesh_Windows_arm64.zip",
+            "hash": "8eba127e71158499571493a2d44357c1f692ddc623ff434cc931be1c4f0802cd"
+        }
+    },
+    "bin": [
+        "agentmesh-node.exe",
+        "agentmesh-one.exe"
+    ],
+    "checkver": {
+        "github": "https://github.com/google/agentmesh"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/google/agentmesh/releases/download/v$version/agentmesh_Windows_x86_64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/google/agentmesh/releases/download/v$version/agentmesh_Windows_arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
+}
