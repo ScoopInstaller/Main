@@ -1,0 +1,44 @@
+{
+    "version": "0.63.0",
+    "description": "The missing linter and lsp for AI coding assistants.",
+    "homepage": "https://github.com/agent-sh/agnix",
+    "license": "Apache-2.0|MIT",
+    "notes": "For supported agent instructions, see https://github.com/agent-sh/agnix#supported-tools.",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://github.com/agent-sh/agnix/releases/download/v0.63.0/agnix-x86_64-pc-windows-msvc.zip",
+                "https://github.com/agent-sh/agnix/releases/download/v0.63.0/agnix-lsp-x86_64-pc-windows-msvc.zip",
+                "https://github.com/agent-sh/agnix/releases/download/v0.63.0/agnix-mcp-x86_64-pc-windows-msvc.zip"
+            ],
+            "hash": [
+                "f742a46c63e65ae28c43f9aabeb41045b7d840670a06176aa3e8f916d9f41825",
+                "3daf48f172a722bc612965b2cf15e7072d30209730387508632b7df86fbbd739",
+                "880cb5b5a488efbb680a53b0490c272a59bcc08cb392373e678d17391ca61637"
+            ]
+        }
+    },
+    "bin": [
+        "agnix.exe",
+        "agnix-lsp.exe",
+        "agnix-mcp.exe"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://github.com/agent-sh/agnix/releases/download/v$version/agnix-x86_64-pc-windows-msvc.zip",
+                    "https://github.com/agent-sh/agnix/releases/download/v$version/agnix-lsp-x86_64-pc-windows-msvc.zip",
+                    "https://github.com/agent-sh/agnix/releases/download/v$version/agnix-mcp-x86_64-pc-windows-msvc.zip"
+                ],
+                "hash": {
+                    "url": "$url.sha256"
+                }
+            }
+        }
+    }
+}
