@@ -1,0 +1,100 @@
+{
+    "version": "0.10.2",
+    "description": "A jq-like Markdown query language for command-line processing.",
+    "homepage": "https://mqlang.org",
+    "license": "MIT",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-x86_64-pc-windows-msvc.exe#/mq.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-lsp-x86_64-pc-windows-msvc.exe#/mq-lsp.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-fmt-x86_64-pc-windows-msvc.exe#/mq-fmt.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-check-x86_64-pc-windows-msvc.exe#/mq-check.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-lint-x86_64-pc-windows-msvc.exe#/mq-lint.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-test-x86_64-pc-windows-msvc.exe#/mq-test.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-crawl-x86_64-pc-windows-msvc.exe#/mq-crawl.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-dbg-x86_64-pc-windows-msvc.exe#/mq-dbg.exe"
+            ],
+            "hash": [
+                "f0087fe659975131f962851e7bab21861b8797d678231b612888dccc07124082",
+                "6af4fcb356767581ee6593a083f926355e47a210b5457a321d8beb7a083ef925",
+                "3a7d966f2920930fdf11edb3ef98d51fb950a9646edaac3f7175dc24731f5f46",
+                "b040c60e7c173d7b90243359dc8e3f4517a98958c6941329244142395a5debfe",
+                "c50a659e3a35c1d74c7e96c40093457ad4f3e6d4a9b900a38b3cffb0ef07a280",
+                "3172902b3187c96de685ee3fe86c72dd66915b3cb4a9020da602bd29d9f120b0",
+                "4c07437d4b5b81529e68a684f0a838fd899a77caeb771b6ba87c3109fc3d850f",
+                "060f1cb8ba92e9b22841428ddd1c727d461ee8a86f1c00fbce6fd81c3fce507a"
+            ]
+        },
+        "arm64": {
+            "url": [
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-aarch64-pc-windows-msvc.exe#/mq.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-lsp-aarch64-pc-windows-msvc.exe#/mq-lsp.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-fmt-aarch64-pc-windows-msvc.exe#/mq-fmt.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-check-aarch64-pc-windows-msvc.exe#/mq-check.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-lint-aarch64-pc-windows-msvc.exe#/mq-lint.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-test-aarch64-pc-windows-msvc.exe#/mq-test.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-crawl-aarch64-pc-windows-msvc.exe#/mq-crawl.exe",
+                "https://github.com/harehare/mq/releases/download/v0.10.2/mq-dbg-aarch64-pc-windows-msvc.exe#/mq-dbg.exe"
+            ],
+            "hash": [
+                "ada54de0e8e858a6654621f6701e1a44c5909869d995cefb37d68485d9e9d076",
+                "fa3f3f5b3c347b3d110654e90f7ac017de16435c7a0c829a2ebe688206ee5b69",
+                "967a64b5f3a2e6a38501ac0c8f55d8e69aa6d7a173a71074a50144b471413d09",
+                "8cb148a9102ae7170a0d88c19868172fd8ff91edf24d5a88a000e7ab7c5363c0",
+                "fa96476efb91ab75e694b09fac66d364140142561a45844f5f2ca05f0f9664f2",
+                "9938f5ab2dea0183c79497e300d9960d7e4a2206e2a26437e7d036897a145163",
+                "63d34a5b8fe6d611cc4a4208cd3e900c48b73ebab3761b6be1a462dadd56bfc3",
+                "8d46f2dfd2755780c2a01b53a227f0033dcebdd5c7436663d06ce275b644a9d1"
+            ]
+        }
+    },
+    "bin": [
+        "mq.exe",
+        "mq-lsp.exe",
+        "mq-fmt.exe",
+        "mq-check.exe",
+        "mq-lint.exe",
+        "mq-test.exe",
+        "mq-crawl.exe",
+        "mq-dbg.exe"
+    ],
+    "checkver": {
+        "github": "https://github.com/harehare/mq"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-x86_64-pc-windows-msvc.exe#/mq.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-lsp-x86_64-pc-windows-msvc.exe#/mq-lsp.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-fmt-x86_64-pc-windows-msvc.exe#/mq-fmt.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-check-x86_64-pc-windows-msvc.exe#/mq-check.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-lint-x86_64-pc-windows-msvc.exe#/mq-lint.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-test-x86_64-pc-windows-msvc.exe#/mq-test.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-crawl-x86_64-pc-windows-msvc.exe#/mq-crawl.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-dbg-x86_64-pc-windows-msvc.exe#/mq-dbg.exe"
+                ]
+            },
+            "arm64": {
+                "url": [
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-aarch64-pc-windows-msvc.exe#/mq.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-lsp-aarch64-pc-windows-msvc.exe#/mq-lsp.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-fmt-aarch64-pc-windows-msvc.exe#/mq-fmt.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-check-aarch64-pc-windows-msvc.exe#/mq-check.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-lint-aarch64-pc-windows-msvc.exe#/mq-lint.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-test-aarch64-pc-windows-msvc.exe#/mq-test.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-crawl-aarch64-pc-windows-msvc.exe#/mq-crawl.exe",
+                    "https://github.com/harehare/mq/releases/download/v$version/mq-dbg-aarch64-pc-windows-msvc.exe#/mq-dbg.exe"
+                ]
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt",
+            "regex": "$sha256\\s+.*$basename"
+        }
+    }
+}
