@@ -1,0 +1,37 @@
+{
+    "version": "0.9.1",
+    "description": "Tunnel IPv4 data through a DNS server",
+    "homepage": "https://code.kryo.se/iodine/",
+    "license": "ISC",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/yarrick/iodine/releases/download/v0.9.1/iodine-0.9.1-windows-x86_64.zip",
+            "hash": "edf20c5ef8ac02b1e13fd4f6ee815a6f1385176f7da175b4847012265208aa05",
+            "extract_dir": "iodine-0.9.1-windows-x86_64"
+        },
+        "arm64": {
+            "url": "https://github.com/yarrick/iodine/releases/download/v0.9.1/iodine-0.9.1-windows-aarch64.zip",
+            "hash": "905070501c28fe7180ce5a0e0210f094ed8d412bf494bb7d6d42188f20543539",
+            "extract_dir": "iodine-0.9.1-windows-aarch64"
+        }
+    },
+    "bin": [
+        "bin\\iodine.exe",
+        "bin\\iodined.exe"
+    ],
+    "checkver": {
+        "github": "https://github.com/yarrick/iodine"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/yarrick/iodine/releases/download/v$version/iodine-$version-windows-x86_64.zip",
+                "extract_dir": "iodine-$version-windows-x86_64"
+            },
+            "arm64": {
+                "url": "https://github.com/yarrick/iodine/releases/download/v$version/iodine-$version-windows-aarch64.zip",
+                "extract_dir": "iodine-$version-windows-aarch64"
+            }
+        }
+    }
+}
