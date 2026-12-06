@@ -1,0 +1,42 @@
+{
+    "version": "1.1.106",
+    "description": "Terminal-native AI coding agent.",
+    "homepage": "https://qoder.com/cli",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://qoder.com/product-service"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/1.1.106/qodercli-windows-x64.zip",
+            "hash": "d9f18de69e27764835f1548045723c5f250d82218c9192281df4fa69a27279fa"
+        },
+        "arm64": {
+            "url": "https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/1.1.106/qodercli-windows-arm64.zip",
+            "hash": "5458e000da4ccfad71b226280f176510ab770ac7fbe2dfa6a15a7de225adc07e"
+        }
+    },
+    "env_set": {
+        "QODER_CONFIG_DIR": "$persist_dir\\config"
+    },
+    "bin": "qodercli.exe",
+    "persist": "config",
+    "checkver": {
+        "url": "https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/channels/manifest.json",
+        "jsonpath": "$.latest"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/$version/qodercli-windows-x64.zip"
+            },
+            "arm64": {
+                "url": "https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/$version/qodercli-windows-arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/channels/$version/manifest.json",
+            "jsonpath": "$.files[?(@.url == '$url')].sha256"
+        }
+    }
+}
