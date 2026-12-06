@@ -1,0 +1,39 @@
+{
+    "version": "1.3.0",
+    "description": "Official standalone command-line tool for installing and managing Unity Editors and modules from a terminal.",
+    "homepage": "https://docs.unity.com/en-us/unity-cli/unity-cli",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://unity.com/legal/terms-of-service"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://public-cdn.cloud.unity3d.com/hub/prod/cli/1.3.0/unity-windows-x64.exe#/unity.exe",
+            "hash": "30842a29752a182fc618106bf376385659cb1b64b1fc295da4a2ca047df0d107"
+        },
+        "arm64": {
+            "url": "https://public-cdn.cloud.unity3d.com/hub/prod/cli/1.3.0/unity-windows-arm64.exe#/unity.exe",
+            "hash": "f2f1be0231950c08bb80ce3c8bed318376568bd55b9a95946fc1dcabb7627d83"
+        }
+    },
+    "bin": "unity.exe",
+    "checkver": {
+        "url": "https://public-cdn.cloud.unity3d.com/hub/prod/cli/latest.json",
+        "jsonpath": "$.version",
+        "regex": "^(\\d+(?:\\.\\d+)+)$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://public-cdn.cloud.unity3d.com/hub/prod/cli/$version/unity-windows-x64.exe#/unity.exe"
+            },
+            "arm64": {
+                "url": "https://public-cdn.cloud.unity3d.com/hub/prod/cli/$version/unity-windows-arm64.exe#/unity.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/latest.json",
+            "jsonpath": "$..[?(@.filename == '$basename')].sha256"
+        }
+    }
+}
