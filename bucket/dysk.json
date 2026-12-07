@@ -1,0 +1,28 @@
+{
+    "version": "3.8.2",
+    "description": "A utility for listing filesystems, with customizable columns, filtering, and sorting.",
+    "homepage": "https://dystroy.org/dysk/",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Canop/dysk/releases/download/v3.8.2/dysk-v3.8.2-x86_64-pc-windows-gnu.zip",
+            "hash": "4ad33528a87d7127546f8d84ec07a12d1d6b5109286bc168ddbad2646ca3a73e",
+            "extract_dir": "dysk-v3.8.2-x86_64-pc-windows-gnu"
+        }
+    },
+    "bin": "dysk.exe",
+    "checkver": {
+        "github": "https://github.com/Canop/dysk"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Canop/dysk/releases/download/v$version/dysk-v$version-x86_64-pc-windows-gnu.zip",
+                "extract_dir": "dysk-v$version-x86_64-pc-windows-gnu"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/sha256sums"
+        }
+    }
+}
