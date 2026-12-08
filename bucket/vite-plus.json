@@ -1,0 +1,46 @@
+{
+    "version": "1.9.0",
+    "description": "The Unified Toolchain for the Web",
+    "homepage": "https://viteplus.dev/",
+    "license": "MIT",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-win32-x64-msvc/-/vite-plus-cli-win32-x64-msvc-1.9.0.tgz",
+            "hash": "sha512:0de570054f20c88103e810aeac395efa5e174a2700a46eea8734a6e90af41835077f6e09eb72743c302f4312763ab84307aa5b5e6e30669940848ca5b17cba8a"
+        },
+        "arm64": {
+            "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-win32-arm64-msvc/-/vite-plus-cli-win32-arm64-msvc-1.9.0.tgz",
+            "hash": "sha512:47894ddab8e3ff10156a436f10a1876ec263d71e51eebb903d07075e17be43bccdbd86a75bc94181262754d4079be9d1bd87c1e01b2fd0697a143fa5f9487a01"
+        }
+    },
+    "extract_dir": "package",
+    "env_set": {
+        "VP_HOME": "$persist_dir"
+    },
+    "bin": "vp.exe",
+    "checkver": {
+        "url": "https://registry.npmjs.org/vite-plus/latest",
+        "jsonpath": "$.version"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-win32-x64-msvc/-/vite-plus-cli-win32-x64-msvc-$version.tgz",
+                "hash": {
+                    "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-win32-x64-msvc/$version",
+                    "regex": "sha512-$base64"
+                }
+            },
+            "arm64": {
+                "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-win32-arm64-msvc/-/vite-plus-cli-win32-arm64-msvc-$version.tgz",
+                "hash": {
+                    "url": "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-win32-arm64-msvc/$version",
+                    "regex": "sha512-$base64"
+                }
+            }
+        }
+    }
+}
