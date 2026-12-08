@@ -18,18 +18,25 @@
         }
     },
     "extract_dir": "package",
-    "post_install": [
-        "$vp = @(\"$persist_dir\\bin\", \"$persist_dir\\fallback-bin\")",
-        "Remove-Path -Path $vp -Global:$global -Quiet",
-        "Set-EnvVar -Name 'PATH' -Value ((@(((Get-EnvVar -Name 'PATH' -Global:$global) -replace ';+$')) + $vp | Where-Object { $_ }) -join ';') -Global:$global",
-        "$env:PATH = (@(($env:PATH -replace ';+$')) + $vp | Where-Object { $_ }) -join ';'"
-    ],
+    "installer": {
+        "script": [
+            "Add-Path -Path \"$persist_dir\\bin\" -TargetEnvVar $scoopPathEnvVar -Global:$global -Force",
+            "Remove-Path -Path \"$persist_dir\\fallback-bin\" -Global:$global -Quiet",
+            "Set-EnvVar -Name 'PATH' -Value ((@(((Get-EnvVar -Name 'PATH' -Global:$global) -replace ';+$'), \"$persist_dir\\fallback-bin\") | Where-Object { $_ }) -join ';') -Global:$global",
+            "$env:PATH = (@(($env:PATH -replace ';+$'), \"$persist_dir\\fallback-bin\") | Where-Object { $_ }) -join ';'"
+        ]
+    },
+    "env_add_path": ".",
     "env_set": {
         "VP_HOME": "$persist_dir",
         "VP_SELF_SETUP_NO_MODIFY_PATH": "1"
     },
-    "bin": "vp.exe",
-    "post_uninstall": "Remove-Path -Path @(\"$persist_dir\\bin\", \"$persist_dir\\fallback-bin\") -Global:$global",
+    "uninstaller": {
+        "script": [
+            "Remove-Path -Path \"$persist_dir\\bin\" -TargetEnvVar $scoopPathEnvVar -Global:$global",
+            "Remove-Path -Path \"$persist_dir\\fallback-bin\" -Global:$global"
+        ]
+    },
     "checkver": {
         "url": "https://registry.npmjs.org/vite-plus/latest",
         "jsonpath": "$.version"
