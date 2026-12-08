@@ -3,6 +3,7 @@
     "description": "The Unified Toolchain for the Web",
     "homepage": "https://viteplus.dev/",
     "license": "MIT",
+    "notes": "This Vite+ installation is managed by Scoop. Use 'scoop update vite-plus' to update Vite+, not 'vp upgrade'.",
     "suggest": {
         "vcredist": "extras/vcredist2022"
     },
@@ -17,10 +18,18 @@
         }
     },
     "extract_dir": "package",
+    "post_install": [
+        "$vp = @(\"$persist_dir\\bin\", \"$persist_dir\\fallback-bin\")",
+        "Remove-Path -Path $vp -Global:$global -Quiet",
+        "Set-EnvVar -Name 'PATH' -Value ((@(((Get-EnvVar -Name 'PATH' -Global:$global) -replace ';+$')) + $vp | Where-Object { $_ }) -join ';') -Global:$global",
+        "$env:PATH = (@(($env:PATH -replace ';+$')) + $vp | Where-Object { $_ }) -join ';'"
+    ],
     "env_set": {
-        "VP_HOME": "$persist_dir"
+        "VP_HOME": "$persist_dir",
+        "VP_SELF_SETUP_NO_MODIFY_PATH": "1"
     },
     "bin": "vp.exe",
+    "post_uninstall": "Remove-Path -Path @(\"$persist_dir\\bin\", \"$persist_dir\\fallback-bin\") -Global:$global",
     "checkver": {
         "url": "https://registry.npmjs.org/vite-plus/latest",
         "jsonpath": "$.version"
