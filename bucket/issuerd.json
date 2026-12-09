@@ -1,0 +1,38 @@
+{
+  "version": "0.3.1",
+  "description": "Fast, Keycloak-compatible IAM with DPoP and CIBA, written in Rust",
+  "homepage": "https://issuerd.org",
+  "license": "Apache-2.0",
+  "notes": [
+    "Run 'issuerd --help' for daemon, provisioning, OpenAPI, example, and healthcheck commands.",
+    "The included example configuration and demo credentials are for local evaluation only."
+  ],
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/issuerd/issuerd/releases/download/v0.3.1/issuerd_0.3.1_windows_amd64.zip",
+      "hash": "a192abff0436e88fe1dbc3f26520e55393ca7ce091edc44a1a6d2111c9d7eb89",
+      "extract_dir": "issuerd_0.3.1_windows_amd64"
+    },
+    "arm64": {
+      "url": "https://github.com/issuerd/issuerd/releases/download/v0.3.1/issuerd_0.3.1_windows_arm64.zip",
+      "hash": "9f1c9af80e2dfa3cd34eaa83c06c71520dd0091a167e62dc9c7d997bbc441897",
+      "extract_dir": "issuerd_0.3.1_windows_arm64"
+    }
+  },
+  "bin": "issuerd.exe",
+  "checkver": {
+    "github": "https://github.com/issuerd/issuerd"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/issuerd/issuerd/releases/download/v$version/issuerd_$version_windows_amd64.zip",
+        "extract_dir": "issuerd_$version_windows_amd64"
+      },
+      "arm64": {
+        "url": "https://github.com/issuerd/issuerd/releases/download/v$version/issuerd_$version_windows_arm64.zip",
+        "extract_dir": "issuerd_$version_windows_arm64"
+      }
+    }
+  }
+}
