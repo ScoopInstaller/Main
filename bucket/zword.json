@@ -1,0 +1,43 @@
+{
+    "version": "0.2.1",
+    "description": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+    "homepage": "https://zword.to/",
+    "license": "Apache-2.0",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/sai2fast/zword/releases/download/v0.2.1/zword-v0.2.1-x86_64-pc-windows-msvc.zip",
+            "hash": "60d4d46adfffd6e2107947a9810169f0caaf53d0d774a2c1365c05e028629c17",
+            "extract_dir": "zword-v0.2.1-x86_64-pc-windows-msvc"
+        },
+        "arm64": {
+            "url": "https://github.com/sai2fast/zword/releases/download/v0.2.1/zword-v0.2.1-aarch64-pc-windows-msvc.zip",
+            "hash": "f90a282fa6c9cf5b9d2bb9d49b8cf14d8a361cdd48bb42f95f92e101a36504b1",
+            "extract_dir": "zword-v0.2.1-aarch64-pc-windows-msvc"
+        }
+    },
+    "bin": [
+        "zword.exe",
+        "zword-mcp.exe"
+    ],
+    "checkver": {
+        "github": "https://github.com/sai2fast/zword"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/sai2fast/zword/releases/download/v$version/zword-v$version-x86_64-pc-windows-msvc.zip",
+                "extract_dir": "zword-v$version-x86_64-pc-windows-msvc"
+            },
+            "arm64": {
+                "url": "https://github.com/sai2fast/zword/releases/download/v$version/zword-v$version-aarch64-pc-windows-msvc.zip",
+                "extract_dir": "zword-v$version-aarch64-pc-windows-msvc"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS"
+        }
+    }
+}
