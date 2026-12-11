@@ -28,11 +28,14 @@
         "    Copy-Item \"$env:LOCALAPPDATA\\Syncthing\\*\" \"$dir\\config\" -Exclude 'LOCK' -Recurse -Force",
         "}"
     ],
+    "env_set": {
+        "STHOMEDIR": "$dir\\config",
+        "STNOUPGRADE": "1"
+    },
     "bin": [
         [
             "syncthing.exe",
-            "syncthing",
-            "--home \"$dir\\config\" --no-upgrade"
+            "syncthing"
         ]
     ],
     "persist": "config",
