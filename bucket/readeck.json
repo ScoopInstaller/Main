@@ -1,0 +1,35 @@
+{
+    "version": "0.23.6",
+    "description": "Self-hosted bookmark manager for saving and reading web articles, images and videos.",
+    "homepage": "https://readeck.org/",
+    "license": "AGPL-3.0-only",
+    "notes": "Run `readeck serve` from the directory where you want to keep your configuration and data.",
+    "architecture": {
+        "64bit": {
+            "url": "https://codeberg.org/readeck/readeck/releases/download/0.23.6/readeck-0.23.6-windows-amd64.exe#/readeck.exe",
+            "hash": "6750261a33706c828feeab2d64655b9b6a76c7ad5c8e17973db569fc0b29fd00"
+        },
+        "32bit": {
+            "url": "https://codeberg.org/readeck/readeck/releases/download/0.23.6/readeck-0.23.6-windows-386.exe#/readeck.exe",
+            "hash": "3a6dcfacf43df086b80916be4c2750e169c40b16f0b494c2e647555b6a37d0e8"
+        }
+    },
+    "bin": "readeck.exe",
+    "checkver": {
+        "url": "https://codeberg.org/api/v1/repos/readeck/readeck/releases/latest",
+        "jsonpath": "$.tag_name"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://codeberg.org/readeck/readeck/releases/download/$version/readeck-$version-windows-amd64.exe#/readeck.exe"
+            },
+            "32bit": {
+                "url": "https://codeberg.org/readeck/readeck/releases/download/$version/readeck-$version-windows-386.exe#/readeck.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/$basename.sha256"
+        }
+    }
+}
