@@ -1,0 +1,34 @@
+{
+    "version": "1.1.15",
+    "description": "Privacy-first browser for Windows: no telemetry, no accounts, network-level tracker blocking, encrypted DNS.",
+    "homepage": "https://powerss1.github.io/matcha-search-releases/",
+    "license": "Proprietary",
+    "notes": "Portable build: configuration and profile live in %LOCALAPPDATA%\\MatchaSearch. The optional AI agent bridge is off by default (Settings > AI agent control).",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Powerss1/matcha-search-releases/releases/download/v1.1.15/MatchaSearch-win-x64-1.1.15.zip",
+            "hash": "28c6fc775192cf8f13e28736543d6a80f0d816f76d8a2e0448f5afc0340b14c1"
+        }
+    },
+    "bin": "MatchaSearch.exe",
+    "shortcuts": [
+        [
+            "MatchaSearch.exe",
+            "Matcha Search"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/Powerss1/matcha-search-releases"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Powerss1/matcha-search-releases/releases/download/v$version/MatchaSearch-win-x64-$version.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/Powerss1/matcha-search-releases/releases/download/v$version/latest.json",
+            "regex": "\"sha256\"\\s*:\\s*\"([a-fA-F0-9]+)\""
+        }
+    }
+}
