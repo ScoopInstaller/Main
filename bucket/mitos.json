@@ -1,0 +1,40 @@
+{
+    "version": "0.3.0",
+    "description": "A fast and minimal modal text editor.",
+    "homepage": "https://mitos.computer/",
+    "license": "MPL-2.0",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/mitos-editor/mitos/releases/download/v0.3.0/mitos-v0.3.0-x86_64-windows.zip",
+            "hash": "c9d40f9efc72e3df58807d5c2d3a88274689ac593b8ca5d17762e5a7fa51a8b7",
+            "extract_dir": "mitos-v0.3.0-x86_64-windows"
+        },
+        "arm64": {
+            "url": "https://github.com/mitos-editor/mitos/releases/download/v0.3.0/mitos-v0.3.0-aarch64-windows.zip",
+            "hash": "a1c403cfa751a1471a88bbfd2a6a0ae782b81d72e4908893c680cf33ef6d0f04",
+            "extract_dir": "mitos-v0.3.0-aarch64-windows"
+        }
+    },
+    "bin": "ms.exe",
+    "checkver": {
+        "github": "https://github.com/mitos-editor/mitos"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/mitos-editor/mitos/releases/download/v$version/mitos-v$version-x86_64-windows.zip",
+                "extract_dir": "mitos-v$version-x86_64-windows"
+            },
+            "arm64": {
+                "url": "https://github.com/mitos-editor/mitos/releases/download/v$version/mitos-v$version-aarch64-windows.zip",
+                "extract_dir": "mitos-v$version-aarch64-windows"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS"
+        }
+    }
+}
