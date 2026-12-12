@@ -11,7 +11,7 @@
     "extract_dir": "gradle-9.9.4",
     "post_install": [
         "$current_env = Get-EnvVar -Name GRADLE_USER_HOME -Global:$global",
-        "If ($null -eq $current_env) {",
+        "If ($null -eq $current_env -and ($global -or !(Test-Path -LiteralPath \"$env:USERPROFILE\\.gradle\" -PathType Container))) {",
         "    $path = \"$dir\\.gradle\"",
         "    Set-EnvVar -Name GRADLE_USER_HOME -Value $path -Global:$global",
         "    $Env:GRADLE_USER_HOME = $path",
