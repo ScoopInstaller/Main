@@ -1,25 +1,29 @@
 {
-    "version": "4.1.3",
+    "version": "5.0.0",
     "description": "AI-Powered Semantic Photo Search for the Command Line.",
     "homepage": "https://github.com/yurijmikhalevich/rclip",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yurijmikhalevich/rclip/releases/download/v4.1.3/rclip-4.1.3.msi#/dl.msi_",
-            "hash": "fa82480d707ba8ed03e8e0873f35d1731f68008184c407dec95ce23e8b319a35"
+            "url": "https://github.com/yurijmikhalevich/rclip/releases/download/v5.0.0/rclip-x86_64-pc-windows-msvc.zip",
+            "hash": "b33b75829dd13198fa486082598034ade0eefd6e801a4ab62f61af996d981754",
+            "extract_dir": "rclip-x86_64-pc-windows-msvc"
+        },
+        "arm64": {
+            "url": "https://github.com/yurijmikhalevich/rclip/releases/download/v5.0.0/rclip-aarch64-pc-windows-msvc.zip",
+            "hash": "5dc10d004533946ed3d2500899493631be59b711df5768247df7af3f1a86d7a9",
+            "extract_dir": "rclip-aarch64-pc-windows-msvc"
         }
     },
-    "pre_install": [
-        "# Lessmsi behaves differently from Msiexec in this case.",
-        "$ExtractDir = if (get_config USE_LESSMSI $false) { 'APPDIR' } else { '' }",
-        "Expand-MsiArchive -Path \"$dir\\$fname\" -DestinationPath $dir -ExtractDir $ExtractDir -Removal"
-    ],
     "bin": "rclip.exe",
     "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/yurijmikhalevich/rclip/releases/download/v$version/rclip-$version.msi#/dl.msi_"
+                "url": "https://github.com/yurijmikhalevich/rclip/releases/download/v$version/rclip-x86_64-pc-windows-msvc.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/yurijmikhalevich/rclip/releases/download/v$version/rclip-aarch64-pc-windows-msvc.zip"
             }
         }
     }
