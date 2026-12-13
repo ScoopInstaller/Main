@@ -1,0 +1,40 @@
+{
+    "version": "2.17.0",
+    "description": "Fast passive subdomain enumeration tool",
+    "homepage": "https://docs.projectdiscovery.io/opensource/subfinder/overview",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/projectdiscovery/subfinder/releases/download/v2.17.0/subfinder_2.17.0_windows_amd64.zip",
+            "hash": "a3fd612928d591fb31c1e59a2e06055e364421ba32251e553073f5673a2d3103"
+        },
+        "32bit": {
+            "url": "https://github.com/projectdiscovery/subfinder/releases/download/v2.17.0/subfinder_2.17.0_windows_386.zip",
+            "hash": "ee46e9177013b45ccef3f848ac55209e0c5a6c669b5c0735b0dbb4c671fbcc5a"
+        },
+        "arm64": {
+            "url": "https://github.com/projectdiscovery/subfinder/releases/download/v2.17.0/subfinder_2.17.0_windows_arm64.zip",
+            "hash": "579f8dc7b5bb3da01672fb8b48ba1c232002fe20d1f22d3ddf4b952790f65fe9"
+        }
+    },
+    "bin": "subfinder.exe",
+    "checkver": {
+        "github": "https://github.com/projectdiscovery/subfinder"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/projectdiscovery/subfinder/releases/download/v$version/subfinder_$version_windows_amd64.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/projectdiscovery/subfinder/releases/download/v$version/subfinder_$version_windows_386.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/projectdiscovery/subfinder/releases/download/v$version/subfinder_$version_windows_arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/subfinder_$version_checksums.txt"
+        }
+    }
+}
