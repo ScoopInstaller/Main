@@ -1,36 +1,40 @@
 {
-    "version": "2.2.9.1701",
+    "version": "2.4.1",
     "description": "A Simple ACME Client",
     "homepage": "https://www.win-acme.com",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/win-acme/win-acme/releases/download/v2.2.9.1701/win-acme.v2.2.9.1701.x64.trimmed.zip",
-            "hash": "f4dc3b144841ffdba391ce168c273d7a686d45a359075e30ee4bf4ee186857d6"
+            "url": "https://github.com/win-acme/win-acme/releases/download/v2.4.1/win-acme.v2.4.1.2444.x64.pluggable.zip",
+            "hash": "2faa095ea5264191a219b6935d56e59e2ef6153ab651d919e009ecfe72371630"
         },
         "32bit": {
-            "url": "https://github.com/win-acme/win-acme/releases/download/v2.2.9.1701/win-acme.v2.2.9.1701.x86.trimmed.zip",
-            "hash": "7a6f03640531006574dafc03aea7f40d4a244a63c7c638ccd5482029cfadf5d6"
+            "url": "https://github.com/win-acme/win-acme/releases/download/v2.4.1/win-acme.v2.4.1.2444.x86.pluggable.zip",
+            "hash": "ddf33ca91895b0c248cf0afa38f588e48a7cf978ba0f28914ee8a90511ef99f6"
         },
         "arm64": {
-            "url": "https://github.com/win-acme/win-acme/releases/download/v2.2.9.1701/win-acme.v2.2.9.1701.arm64.trimmed.zip",
-            "hash": "5bc56f244ce0b92497e181f7e822c1e86e583d63b603400f2f77aa1586b0fdff"
+            "url": "https://github.com/win-acme/win-acme/releases/download/v2.4.1/win-acme.v2.4.1.2444.arm64.pluggable.zip",
+            "hash": "a2861952075b6582692ebd7e8915132f7e0926efcab3d30300e02467547665e7"
         }
     },
     "pre_install": "if (!(Test-Path \"$persist_dir\\settings.json\")) { Copy-Item \"$dir\\settings_default.json\" \"$dir\\settings.json\" }",
     "bin": "wacs.exe",
     "persist": "settings.json",
-    "checkver": "/releases/download/v([\\d.]+)/win-acme.v(?<build>[\\d.]+).x64",
+    "checkver": {
+        "github": "https://api.github.com/repos/win-acme/win-acme/releases/latest",
+        "jsonpath": "$..browser_download_url",
+        "regex": "/releases/download/v([\\d.]+)/win-acme.v(?<build>[\\d.]+).x64"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/win-acme/win-acme/releases/download/v$version/win-acme.v$matchBuild.x64.trimmed.zip"
+                "url": "https://github.com/win-acme/win-acme/releases/download/v$version/win-acme.v$matchBuild.x64.pluggable.zip"
             },
             "32bit": {
-                "url": "https://github.com/win-acme/win-acme/releases/download/v$version/win-acme.v$matchBuild.x86.trimmed.zip"
+                "url": "https://github.com/win-acme/win-acme/releases/download/v$version/win-acme.v$matchBuild.x86.pluggable.zip"
             },
             "arm64": {
-                "url": "https://github.com/win-acme/win-acme/releases/download/v$version/win-acme.v$matchBuild.arm64.trimmed.zip"
+                "url": "https://github.com/win-acme/win-acme/releases/download/v$version/win-acme.v$matchBuild.arm64.pluggable.zip"
             }
         }
     }
