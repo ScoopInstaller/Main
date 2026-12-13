@@ -1,5 +1,5 @@
 {
-    "version": "2.4.1.2444",
+    "version": "2.4.1",
     "description": "A simple cross platform ACME client",
     "homepage": "https://simple-acme.com/",
     "license": "Apache-2.0",
@@ -23,19 +23,18 @@
     "checkver": {
         "github": "https://github.com/simple-acme/simple-acme",
         "jsonpath": "$..browser_download_url",
-        "regex": "download/v(?<version>[\\d.]+)/simple-acme\\.v[\\d.]+\\.(?<build>[\\d]+)\\.win-x64\\.trimmed\\.zip",
-        "replace": "${version}.${build}"
+        "regex": "/releases/download/v([\\d.]+)/simple-acme.v(?<build>[\\d.]+).win-"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/simple-acme/simple-acme/releases/download/v$matchVersion/simple-acme.v$matchVersion.$matchBuild.win-x64.trimmed.zip"
+                "url": "https://github.com/simple-acme/simple-acme/releases/download/v$version/simple-acme.v$matchBuild.win-x64.trimmed.zip"
             },
             "32bit": {
-                "url": "https://github.com/simple-acme/simple-acme/releases/download/v$matchVersion/simple-acme.v$matchVersion.$matchBuild.win-x86.trimmed.zip"
+                "url": "https://github.com/simple-acme/simple-acme/releases/download/v$version/simple-acme.v$matchBuild.win-x86.trimmed.zip"
             },
             "arm64": {
-                "url": "https://github.com/simple-acme/simple-acme/releases/download/v$matchVersion/simple-acme.v$matchVersion.$matchBuild.win-arm64.trimmed.zip"
+                "url": "https://github.com/simple-acme/simple-acme/releases/download/v$version/simple-acme.v$matchBuild.win-arm64.trimmed.zip"
             }
         }
     }
