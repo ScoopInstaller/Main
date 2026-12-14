@@ -1,8 +1,11 @@
 {
     "version": "0.3.1",
-    "description": "Convert documents between formats, compatible with Pandoc 3.14",
-    "homepage": "https://weavon.org/",
+    "description": "A fast, single-binary document converter and publishing tool.",
+    "homepage": "https://weavon.org",
     "license": "MIT|Apache-2.0",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
     "architecture": {
         "64bit": {
             "url": "https://github.com/weavon/weavon/releases/download/v0.3.1/weavon-v0.3.1-x86_64-pc-windows-msvc.zip",
@@ -10,9 +13,7 @@
             "extract_dir": "weavon-v0.3.1-x86_64-pc-windows-msvc"
         }
     },
-    "bin": [
-        "weavon.exe"
-    ],
+    "bin": "weavon.exe",
     "checkver": {
         "github": "https://github.com/weavon/weavon"
     },
@@ -20,11 +21,11 @@
         "architecture": {
             "64bit": {
                 "url": "https://github.com/weavon/weavon/releases/download/v$version/weavon-v$version-x86_64-pc-windows-msvc.zip",
-                "hash": {
-                    "url": "$url.sha256"
-                },
                 "extract_dir": "weavon-v$version-x86_64-pc-windows-msvc"
             }
+        },
+        "hash": {
+            "url": "$url.sha256"
         }
     }
 }
