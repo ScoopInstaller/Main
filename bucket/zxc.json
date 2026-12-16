@@ -1,0 +1,49 @@
+{
+    "version": "1.1.0",
+    "description": "Asymmetric lossless compressor built for fast decompression",
+    "homepage": "https://libzxc.org",
+    "license": "BSD-3-Clause",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/hellobertrand/zxc/releases/download/v1.1.0/zxc-1.1.0-windows-x86_64.zip",
+            "hash": "69dfa61a07d036abbda22c2cecec0403299b3bfd23c92480f3c7681f36d066f2",
+            "extract_dir": "zxc-1.1.0-windows-x86_64"
+        },
+        "arm64": {
+            "url": "https://github.com/hellobertrand/zxc/releases/download/v1.1.0/zxc-1.1.0-windows-arm64.zip",
+            "hash": "8f6863949df21f30b1a8445f2b31c2a0ee64d5e6e004df9334fc2d7a5330abd2",
+            "extract_dir": "zxc-1.1.0-windows-arm64"
+        }
+    },
+    "bin": [
+        "bin\\zxc.exe",
+        [
+            "bin\\zxc.exe",
+            "unzxc",
+            "-d"
+        ],
+        [
+            "bin\\zxc.exe",
+            "zxccat",
+            "-dcf"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/hellobertrand/zxc"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/hellobertrand/zxc/releases/download/v$version/zxc-$version-windows-x86_64.zip",
+                "extract_dir": "zxc-$version-windows-x86_64"
+            },
+            "arm64": {
+                "url": "https://github.com/hellobertrand/zxc/releases/download/v$version/zxc-$version-windows-arm64.zip",
+                "extract_dir": "zxc-$version-windows-arm64"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.sha256"
+        }
+    }
+}
