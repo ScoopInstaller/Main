@@ -24,20 +24,22 @@
     "innosetup": true,
     "post_install": [
         "Add-Path -Path \"$persist_dir\\.nodejs\" -Global:$global",
-        "nvm config set root=\"$persist_dir\\nodejs\""
+        "& \"$dir\\nvm.exe\" config set root=\"$persist_dir\\nodejs\""
     ],
     "env_add_path": ".",
     "env_set": {
         "NVM_HOME": "$dir"
     },
+    "persist": "nodejs",
     "pre_uninstall": [
-        "if (($cmd -eq 'uninstall') -and $purge -and !(is_admin)) {",
-        "    # Warn about required admin privileges during purge without aborting uninstallation.",
-        "    warn 'Purge may require administrative privileges.'",
+        "if ($cmd -eq 'uninstall') {",
+        "    'y' | & \"$dir\\nvm.exe\" uninstall * | Out-Null",
+        "    $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value",
+        "    & icacls $persist_dir /grant \"*${sid}:(OI)(CI)F\" /C /Q | Out-Null",
+        "    & icacls $persist_dir /T /grant \"*${sid}:F\" /C /Q | Out-Null",
         "}",
         "Remove-Path -Path \"$persist_dir\\.nodejs\" -Global:$global"
     ],
-    "persist": "nodejs",
     "checkver": "github",
     "autoupdate": {
         "architecture": {
