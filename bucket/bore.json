@@ -1,0 +1,30 @@
+{
+    "version": "0.6.0",
+    "description": "A modern, simple TCP tunnel that exposes local ports to a remote server, bypassing standard NAT connection firewalls.",
+    "homepage": "http://bore.pub",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ekzhang/bore/releases/download/v0.6.0/bore-v0.6.0-x86_64-pc-windows-msvc.zip",
+            "hash": "01709c64fe2787cdc9a21d7030b0f08ad72dff0c36b7ecb72f4f667a55a34b4f"
+        },
+        "32bit": {
+            "url": "https://github.com/ekzhang/bore/releases/download/v0.6.0/bore-v0.6.0-i686-pc-windows-msvc.zip",
+            "hash": "23a249d09987f14e114ea126dc19ed00654acf35f8169cbd0f575c8f656ea7c5"
+        }
+    },
+    "bin": "bore.exe",
+    "checkver": {
+        "github": "https://github.com/ekzhang/bore"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ekzhang/bore/releases/download/v$version/bore-v$version-x86_64-pc-windows-msvc.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/ekzhang/bore/releases/download/v$version/bore-v$version-i686-pc-windows-msvc.zip"
+            }
+        }
+    }
+}
