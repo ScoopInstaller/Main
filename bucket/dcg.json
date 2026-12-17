@@ -1,0 +1,37 @@
+{
+    "version": "0.18.1",
+    "description": "A high-performance hook for AI coding agents that blocks destructive commands before they execute.",
+    "homepage": "https://dcg-tool.com",
+    "license": "MIT",
+    "notes": "For supported agent instructions, see https://dcg-tool.com/#agents.",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-x86_64-pc-windows-msvc.zip",
+            "hash": "f55445a48427574e6d57ea1bf325d943ebde565e425976579a786ff3ec4dd6a3"
+        },
+        "arm64": {
+            "url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.1/dcg-aarch64-pc-windows-msvc.zip",
+            "hash": "9c0dfc8182b0ede3f73378c0d371cf0206a22c495e79d7673419ebe8ae8d849f"
+        }
+    },
+    "bin": "dcg.exe",
+    "checkver": {
+        "github": "https://github.com/Dicklesworthstone/destructive_command_guard"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v$version/dcg-x86_64-pc-windows-msvc.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v$version/dcg-aarch64-pc-windows-msvc.zip"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
