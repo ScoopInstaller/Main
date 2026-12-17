@@ -16,10 +16,27 @@
             "hash": "0190e44c74fa3db35f86763f9436124322e224d2326e00b07fece6b0b43fb579"
         }
     },
+    "post_install": [
+        "if ((Test-Path -LiteralPath \"$Env:USERPROFILE\\.copilot\") -and (-not (Test-Path -Path \"$persist_dir\\data\\*\"))) {",
+        "    Copy-Item -Path \"$Env:USERPROFILE\\.copilot\\*\" -Destination \"$persist_dir\\data\" -Force -Recurse -ErrorAction Stop | Out-Null",
+        "    Remove-Item -LiteralPath \"$Env:USERPROFILE\\.copilot\" -Force -Recurse",
+        "}",
+        "if ((Test-Path -LiteralPath \"$Env:LOCALAPPDATA\\copilot\") -and (-not (Test-Path -Path \"$persist_dir\\cache\\*\"))) {",
+        "    Copy-Item -Path \"$Env:LOCALAPPDATA\\copilot\\*\" -Exclude 'pkg' -Destination \"$persist_dir\\cache\" -Force -Recurse -ErrorAction Stop | Out-Null",
+        "    Remove-Item -LiteralPath \"$Env:LOCALAPPDATA\\copilot\" -Force -Recurse",
+        "}"
+    ],
     "env_set": {
+        "COPILOT_HOME": "$dir\\data",
+        "COPILOT_CACHE_HOME": "$dir\\cache",
         "COPILOT_AUTO_UPDATE": "false"
     },
     "bin": "copilot.exe",
+    "persist": [
+        "data",
+        "cache"
+    ],
+    "pre_uninstall": "Remove-Item -LiteralPath \"$persist_dir\\cache\\pkg\" -Force -Recurse -ErrorAction Ignore",
     "checkver": {
         "github": "https://github.com/github/copilot-cli"
     },
