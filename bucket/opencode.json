@@ -10,15 +10,14 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-2.6.3.tgz",
-            "hash": "sha512:73a4b5fe3b9ac5b8f0ca57dde7468be1e774a557db8405c486b1a778e58436b41c2c41e5af4c361fb36c935144fd01aa9cb7e723382b60d4ef5d49a60a4c07ee"
+            "url": "https://opencode.ai/files/bin/2.6.3/opencode-windows-x64.zip",
+            "hash": "c131940013ec691f4da1f52442ea946a82477e48bf173cf9ac1f524718d09cb1"
         },
         "arm64": {
-            "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/-/cli-windows-arm64-2.6.3.tgz",
-            "hash": "sha512:12c0e58dae9f63f065af0de352171da9bc6bd3c623b357f5e0b0c2b660b70f79e1e5e5a54955c8d886725d9bb076b253b1a34a37b9b639c66b071cb01c36daaf"
+            "url": "https://opencode.ai/files/bin/2.6.3/opencode-windows-arm64.zip",
+            "hash": "957545156acc7a8c31c2d29bbad2be52d20a711f60d8b4f2b5a1c52b3a9b6f62"
         }
     },
-    "extract_dir": "package\\bin",
     "bin": [
         "opencode.exe",
         [
@@ -27,25 +26,21 @@
         ]
     ],
     "checkver": {
-        "url": "https://registry.npmjs.org/@opencode/cli/latest",
+        "url": "https://opencode.ai/update/api/latest/cli/opencode",
         "jsonpath": "$.version"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-$version.tgz",
-                "hash": {
-                    "url": "https://registry.npmjs.org/@opencode/cli-windows-x64/$version",
-                    "regex": "sha512-$base64"
-                }
+                "url": "https://opencode.ai/files/bin/$version/opencode-windows-x64.zip"
             },
             "arm64": {
-                "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/-/cli-windows-arm64-$version.tgz",
-                "hash": {
-                    "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/$version",
-                    "regex": "sha512-$base64"
-                }
+                "url": "https://opencode.ai/files/bin/$version/opencode-windows-arm64.zip"
             }
+        },
+        "hash": {
+            "url": "https://opencode.ai/update/api/latest/cli/opencode",
+            "jsonpath": "$.metadata.files['$basename'].sha256"
         }
     }
 }
