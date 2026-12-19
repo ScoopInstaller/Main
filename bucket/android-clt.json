@@ -1,5 +1,5 @@
 {
-    "version": "15859902",
+    "version": "17093898",
     "description": "The official Android command line tools",
     "homepage": "https://developer.android.com/studio#command-line-tools-only",
     "license": {
@@ -9,8 +9,8 @@
     "suggest": {
         "Java": "java/openjdk17"
     },
-    "url": "https://dl.google.com/android/repository/commandlinetools-win-15859902_latest.zip",
-    "hash": "90ae805d20434428bffcb699c290860f19bb5f66a67e6b330067e3de801fb04a",
+    "url": "https://dl.google.com/android/repository/commandlinetools-win-17093898_latest.zip",
+    "hash": "38b020bc7228564ced7ca5657410569f2528e1a64d4987d9a3eb5ca19c2fdf4a",
     "extract_to": "cmdline-tools",
     "pre_install": [
         "Rename-Item \"$dir\\cmdline-tools\\cmdline-tools\" -NewName 'latest'",
@@ -60,12 +60,15 @@
         "  }",
         "}"
     ],
-    "checkver": "commandlinetools-win-(\\d+)",
+    "checkver": {
+        "url": "https://dl.google.com/android/repository/repository2-3.xml",
+        "regex": "(?s)cmdline-tools;latest\">.*?commandlinetools-win-(\\d+)_latest\\.zip"
+    },
     "autoupdate": {
         "url": "https://dl.google.com/android/repository/commandlinetools-win-$version_latest.zip",
         "hash": {
-            "url": "https://developer.android.com/studio",
-            "regex": "commandlinetools-win(?:.*\\n){3}.*<td>($sha256)"
+            "url": "https://dl.google.com/android/repository/repository2-3.xml",
+            "regex": "<checksum type=\"sha1\">$sha1</checksum>\\s*<url>commandlinetools-win-$version_latest\\.zip"
         }
     }
 }
