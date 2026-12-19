@@ -42,23 +42,18 @@
         "        Expand-MsiArchive \"$dir\\extract_folder\\$($_.Container)\\$($_.FilePath)\" \"$dir\\extract_folder\"",
         "    }",
         "}",
-        "$ver = $xml.BurnManifest.Registration.Version",
         "Move-Item -Path \"$dir\\extract_folder\\LocalApp\\Programs\\Swift\" -Destination \"$dir\"",
-        "Move-Item -Path \"$dir\\Swift\\Platforms\\$ver\\*.platform\" -Destination \"$dir\\Swift\\Platforms\"",
-        "Move-Item -Path \"$dir\\Swift\\Toolchains\\$($ver)+Asserts\\usr\" -Destination \"$dir\\Swift\\Toolchains\"",
-        "# Move-Item -Path \"$dir\\Swift\\Tools\\$ver\\*\" -Destination \"$dir\\Swift\\Tools\"",
-        "Remove-Item \"$dir\\Swift\\Platforms\\$ver\" -Recurse | Out-Null",
-        "Remove-Item \"$dir\\Swift\\Toolchains\\$ver+Asserts\" -Recurse | Out-Null",
-        "# Remove-Item \"$dir\\Swift\\Tools\\$ver\" -Recurse | Out-Null",
+        "# SwiftBuild derives the toolchain root from the versioned Platforms and Toolchains layout; keep it intact",
         "Move-Item -Path \"$dir\\Swift\\*\" -Destination \"$dir\"",
+        "New-Item -ItemType Junction -Path \"$dir\\bin\" -Target \"$dir\\Toolchains\\$($version)+Asserts\\usr\\bin\" | Out-Null",
         "Remove-Item \"$dir\\Swift\", \"$dir\\extract_folder\" -Recurse | Out-Null"
     ],
     "env_add_path": [
         "Runtimes\\usr\\bin",
-        "Toolchains\\usr\\bin"
+        "bin"
     ],
     "env_set": {
-        "SDKROOT": "$dir\\Platforms\\Windows.platform\\Developer\\SDKs\\Windows.sdk"
+        "SDKROOT": "$original_dir\\Platforms\\$version\\Windows.platform\\Developer\\SDKs\\Windows.sdk"
     },
     "checkver": {
         "github": "https://github.com/swiftlang/swift",
