@@ -1,29 +1,36 @@
 {
-    "version": "7.300",
+    "version": "7.315",
     "homepage": "https://www.xnview.com/en/nconvert/",
     "description": "A command line batch image processor that is compatible with several image formats.",
     "license": "Freeware",
     "architecture": {
         "64bit": {
-            "url": "https://download.xnview.com/NConvert-win64.zip",
-            "hash": "5eb578f57f03ed223c8b0a1dd39fd587a5090290db94d0d90e6f07f76fb16ff4"
+            "url": "https://download.xnview.com/versions/NConvert/NConvert-7.315-win64.zip",
+            "hash": "f68b2663b69acbea3d27023fa17e81a06915d8d811c6e2b9d82c04848c570a8a"
         },
         "32bit": {
-            "url": "https://download.xnview.com/NConvert-win.zip",
-            "hash": "1817083c99b46b634e139c3ee93b20e49b459181bb2736ade209c1749c2f955b"
+            "url": "https://download.xnview.com/versions/NConvert/NConvert-7.315-win.zip",
+            "hash": "d5e6e5d685dc9a32b5f0c35a6cec008a704df95a80793d0da84767c76ee10789"
         }
     },
     "extract_dir": "NConvert",
     "bin": "nconvert.exe",
-    "checkver": "Version\\s([\\d.]+)</span>",
+    "checkver": {
+        "url": "https://download.xnview.com/versions/NConvert/NConvert-CHECKSUMS.txt",
+        "regex": "NConvert-([\\d.]+)-win64\\.zip"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://download.xnview.com/NConvert-win64.zip"
+                "url": "https://download.xnview.com/versions/NConvert/NConvert-$version-win64.zip"
             },
             "32bit": {
-                "url": "https://download.xnview.com/NConvert-win.zip"
+                "url": "https://download.xnview.com/versions/NConvert/NConvert-$version-win.zip"
             }
+        },
+        "hash": {
+            "url": "https://download.xnview.com/versions/NConvert/NConvert-CHECKSUMS.txt",
+            "regex": "$sha256\\s+$basename"
         }
     }
 }
