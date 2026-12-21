@@ -1,0 +1,38 @@
+{
+    "version": "1.25.2",
+    "description": "A software implementation of the OpenAL 3D audio API",
+    "homepage": "https://openal-soft.org",
+    "license": "LGPL-2.0-or-later",
+    "notes": [
+        "For installation, copy the corresponding DLL file found in '$dir\\bin' depending on the architecture that is used by the app, to the directory where the app loads them from.",
+        "Refer to the included 'readme.txt' for more details."
+    ],
+    "url": "https://github.com/kcat/openal-soft/releases/download/1.25.2/openal-soft-1.25.2-bin.zip",
+    "hash": "67a0c4b800bd860c93c04f38caf8cbe4875f9c84700ac430efc451f70e265434",
+    "architecture": {
+        "32bit": {
+            "bin": "openal-info32.exe"
+        },
+        "64bit": {
+            "bin": [
+                "openal-info32.exe",
+                "openal-info64.exe",
+                "makemhr\\makemhr.exe"
+            ]
+        }
+    },
+    "extract_dir": "openal-soft-1.25.2-bin",
+    "shortcuts": [
+        [
+            "alsoft-config\\alsoft-config.exe",
+            "OpenAL Soft Configuration"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/kcat/openal-soft"
+    },
+    "autoupdate": {
+        "url": "https://github.com/kcat/openal-soft/releases/download/$version/openal-soft-$version-bin.zip",
+        "extract_dir": "openal-soft-$version-bin"
+    }
+}
