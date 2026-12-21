@@ -42,10 +42,12 @@
         "        Expand-MsiArchive \"$dir\\extract_folder\\$($_.Container)\\$($_.FilePath)\" \"$dir\\extract_folder\"",
         "    }",
         "}",
+        "$ver = $xml.BurnManifest.Registration.Version",
         "Move-Item -Path \"$dir\\extract_folder\\LocalApp\\Programs\\Swift\" -Destination \"$dir\"",
         "# SwiftBuild derives the toolchain root from the versioned Platforms and Toolchains layout; keep it intact",
         "Move-Item -Path \"$dir\\Swift\\*\" -Destination \"$dir\"",
-        "New-Item -ItemType Junction -Path \"$dir\\bin\" -Target \"$dir\\Toolchains\\$($version)+Asserts\\usr\\bin\" | Out-Null",
+        "New-Item -ItemType Junction -Path \"$dir\\bin\" -Target \"$dir\\Toolchains\\$($ver)+Asserts\\usr\\bin\" | Out-Null",
+        "New-Item -ItemType Junction -Path \"$dir\\Windows.sdk\" -Target \"$dir\\Platforms\\$ver\\Windows.platform\\Developer\\SDKs\\Windows.sdk\" | Out-Null",
         "Remove-Item \"$dir\\Swift\", \"$dir\\extract_folder\" -Recurse | Out-Null"
     ],
     "env_add_path": [
@@ -53,7 +55,7 @@
         "bin"
     ],
     "env_set": {
-        "SDKROOT": "$original_dir\\Platforms\\$version\\Windows.platform\\Developer\\SDKs\\Windows.sdk"
+        "SDKROOT": "$dir\\Windows.sdk"
     },
     "checkver": {
         "github": "https://github.com/swiftlang/swift",
