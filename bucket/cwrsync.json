@@ -1,0 +1,31 @@
+{
+    "version": "6.5.0",
+    "description": "rsync is a file transfer program capable of efficient remote update via a fast differencing algorithm.",
+    "homepage": "https://itefix.net/cwrsync",
+    "license": {
+        "identifier": "BSD-2-Clause",
+        "url": "https://itefix.net/free-license/"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://itefix.net/download/free/cwrsync_6.5.0_x64_free.zip",
+            "hash": "8dc20afec889908c05c2abaa21d37f3fcad3e7ea5f3f37e95b25e6178f6b983a"
+        }
+    },
+    "bin": "bin\\rsync.exe",
+    "checkver": {
+        "url": "https://itefix.net/cwrsync/client/downloads",
+        "regex": "cwrsync_([\\d.]+)_x64_free\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://itefix.net/download/free/cwrsync_$version_x64_free.zip"
+            }
+        },
+        "hash": {
+            "url": "https://itefix.net/cwrsync/client/downloads",
+            "regex": "$basename</strong><code>$sha256</code>"
+        }
+    }
+}
