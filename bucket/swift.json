@@ -12,7 +12,6 @@
         "Read https://www.swift.org/getting-started/#support-files for Supporting Files installation guide."
     ],
     "suggest": {
-        "python": "versions/python310",
         "vcredist": "extras/vcredist2022"
     },
     "architecture": {
@@ -46,17 +45,22 @@
         "Move-Item -Path \"$dir\\extract_folder\\LocalApp\\Programs\\Swift\" -Destination \"$dir\"",
         "# SwiftBuild derives the toolchain root from the versioned Platforms and Toolchains layout; keep it intact",
         "Move-Item -Path \"$dir\\Swift\\*\" -Destination \"$dir\"",
-        "New-Item -ItemType Junction -Path \"$dir\\bin\" -Target \"$dir\\Toolchains\\$($ver)+Asserts\\usr\\bin\" | Out-Null",
-        "New-Item -ItemType Junction -Path \"$dir\\Windows.sdk\" -Target \"$dir\\Platforms\\$ver\\Windows.platform\\Developer\\SDKs\\Windows.sdk\" | Out-Null",
+        "Copy-Item -Path \"$dir\\extract_folder\\UX\\manifest.xml\" -Destination \"$dir\\swift-installer-manifest.xml\"",
         "Remove-Item \"$dir\\Swift\", \"$dir\\extract_folder\" -Recurse | Out-Null"
     ],
-    "env_add_path": [
-        "Runtimes\\usr\\bin",
-        "bin"
+    "post_install": [
+        "$xml = [xml](Get-Content -Raw \"$original_dir\\swift-installer-manifest.xml\" -Encoding utf8)",
+        "$ver = $xml.BurnManifest.Registration.Version",
+        "Add-Path -Path @(\"$original_dir\\Runtimes\\usr\\bin\", \"$original_dir\\Toolchains\\$($ver)+Asserts\\usr\\bin\") -Global:$global -Force",
+        "Set-EnvVar -Name SDKROOT -Value \"$original_dir\\Platforms\\$ver\\Windows.platform\\Developer\\SDKs\\Windows.sdk\" -Global:$global"
     ],
-    "env_set": {
-        "SDKROOT": "$dir\\Windows.sdk"
-    },
+    "pre_uninstall": [
+        "$xml = [xml](Get-Content -Raw \"$dir\\swift-installer-manifest.xml\" -Encoding utf8)",
+        "$ver = $xml.BurnManifest.Registration.Version",
+        "Remove-Path -Path @(\"$dir\\Runtimes\\usr\\bin\", \"$dir\\Toolchains\\$($ver)+Asserts\\usr\\bin\") -Global:$global",
+        "Set-EnvVar -Name SDKROOT -Value $null -Global:$global",
+        "if (Test-Path env:SDKROOT) { Remove-Item env:SDKROOT }"
+    ],
     "checkver": {
         "github": "https://github.com/swiftlang/swift",
         "regex": "swift-([\\d.]+)-RELEASE"
