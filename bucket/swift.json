@@ -5,14 +5,10 @@
     "license": "Apache-2.0",
     "depends": "wixtoolset",
     "notes": [
-        "* Known issue:",
-        "  - 'swift.exe' may not working with Junction, check workaround: https://github.com/ScoopInstaller/Main/issues/6159",
-        "------",
         "To make Swift toolchain work, you must have Visual Studio and Windows SDK components installed.",
         "Read https://www.swift.org/getting-started/#support-files for Supporting Files installation guide."
     ],
     "suggest": {
-        "python": "versions/python310",
         "vcredist": "extras/vcredist2022"
     },
     "architecture": {
@@ -44,22 +40,29 @@
         "}",
         "$ver = $xml.BurnManifest.Registration.Version",
         "Move-Item -Path \"$dir\\extract_folder\\LocalApp\\Programs\\Swift\" -Destination \"$dir\"",
-        "Move-Item -Path \"$dir\\Swift\\Platforms\\$ver\\*.platform\" -Destination \"$dir\\Swift\\Platforms\"",
-        "Move-Item -Path \"$dir\\Swift\\Toolchains\\$($ver)+Asserts\\usr\" -Destination \"$dir\\Swift\\Toolchains\"",
-        "# Move-Item -Path \"$dir\\Swift\\Tools\\$ver\\*\" -Destination \"$dir\\Swift\\Tools\"",
-        "Remove-Item \"$dir\\Swift\\Platforms\\$ver\" -Recurse | Out-Null",
-        "Remove-Item \"$dir\\Swift\\Toolchains\\$ver+Asserts\" -Recurse | Out-Null",
-        "# Remove-Item \"$dir\\Swift\\Tools\\$ver\" -Recurse | Out-Null",
+        "# SwiftBuild derives the toolchain root from the versioned Platforms and Toolchains layout; keep it intact",
         "Move-Item -Path \"$dir\\Swift\\*\" -Destination \"$dir\"",
+        "Copy-Item -Path \"$dir\\extract_folder\\UX\\manifest.xml\" -Destination \"$dir\\swift-installer-manifest.xml\"",
         "Remove-Item \"$dir\\Swift\", \"$dir\\extract_folder\" -Recurse | Out-Null"
     ],
-    "env_add_path": [
-        "Runtimes\\usr\\bin",
-        "Toolchains\\usr\\bin"
+    "post_install": [
+        "# Installer's registration version (used by Toolchains/Platforms layout) may differ from manifest '$version' (e.g. 5.10 vs 5.10.0 (#5612))",
+        "# NOTE: These hooks bypass env_add_path, so Swift's PATH entries are written directly to PATH and do not honor USE_ISOLATED_PATH/SCOOP_PATH yet.",
+        "$xml = [xml](Get-Content -Raw \"$original_dir\\swift-installer-manifest.xml\" -Encoding utf8)",
+        "$ver = $xml.BurnManifest.Registration.Version",
+        "Remove-Item -Path \"$dir\\Toolchains\\$($ver)+NoAsserts\" -Recurse -Force | Out-Null",
+        "Add-Path -Path @(\"$original_dir\\Runtimes\\usr\\bin\", \"$original_dir\\Toolchains\\$($ver)+Asserts\\usr\\bin\") -Global:$global -Force",
+        "Set-EnvVar -Name SDKROOT -Value \"$original_dir\\Platforms\\$ver\\Windows.platform\\Developer\\SDKs\\Windows.sdk\" -Global:$global",
+        "Set-Content \"env:\\SDKROOT\" \"$original_dir\\Platforms\\$ver\\Windows.platform\\Developer\\SDKs\\Windows.sdk\""
     ],
-    "env_set": {
-        "SDKROOT": "$dir\\Platforms\\Windows.platform\\Developer\\SDKs\\Windows.sdk"
-    },
+    "pre_uninstall": [
+        "# In pre_uninstall, $dir is the real version directory (the same one post_install sees as $original_dir), not current",
+        "$xml = [xml](Get-Content -Raw \"$dir\\swift-installer-manifest.xml\" -Encoding utf8)",
+        "$ver = $xml.BurnManifest.Registration.Version",
+        "Remove-Path -Path @(\"$dir\\Runtimes\\usr\\bin\", \"$dir\\Toolchains\\$($ver)+Asserts\\usr\\bin\") -Global:$global",
+        "Set-EnvVar -Name SDKROOT -Value $null -Global:$global",
+        "if (Test-Path env:SDKROOT) { Remove-Item env:SDKROOT }"
+    ],
     "checkver": {
         "github": "https://github.com/swiftlang/swift",
         "regex": "swift-([\\d.]+)-RELEASE"
