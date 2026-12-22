@@ -5,9 +5,6 @@
     "license": "Apache-2.0",
     "depends": "wixtoolset",
     "notes": [
-        "* Known issue:",
-        "  - 'swift.exe' may not working with Junction, check workaround: https://github.com/ScoopInstaller/Main/issues/6159",
-        "------",
         "To make Swift toolchain work, you must have Visual Studio and Windows SDK components installed.",
         "Read https://www.swift.org/getting-started/#support-files for Supporting Files installation guide."
     ],
@@ -49,12 +46,17 @@
         "Remove-Item \"$dir\\Swift\", \"$dir\\extract_folder\" -Recurse | Out-Null"
     ],
     "post_install": [
+        "# Installer's registration version (used by Toolchains/Platforms layout) may differ from manifest '$version' (e.g. 5.10 vs 5.10.0 (#5612))",
+        "# NOTE: These hooks bypass env_add_path, so Swift's PATH entries are written directly to PATH and do not honor USE_ISOLATED_PATH/SCOOP_PATH yet.",
         "$xml = [xml](Get-Content -Raw \"$original_dir\\swift-installer-manifest.xml\" -Encoding utf8)",
         "$ver = $xml.BurnManifest.Registration.Version",
+        "Remove-Item -Path \"$dir\\Toolchains\\$($ver)+NoAsserts\" -Recurse -Force | Out-Null",
         "Add-Path -Path @(\"$original_dir\\Runtimes\\usr\\bin\", \"$original_dir\\Toolchains\\$($ver)+Asserts\\usr\\bin\") -Global:$global -Force",
-        "Set-EnvVar -Name SDKROOT -Value \"$original_dir\\Platforms\\$ver\\Windows.platform\\Developer\\SDKs\\Windows.sdk\" -Global:$global"
+        "Set-EnvVar -Name SDKROOT -Value \"$original_dir\\Platforms\\$ver\\Windows.platform\\Developer\\SDKs\\Windows.sdk\" -Global:$global",
+        "Set-Content \"env:\\SDKROOT\" \"$original_dir\\Platforms\\$ver\\Windows.platform\\Developer\\SDKs\\Windows.sdk\""
     ],
     "pre_uninstall": [
+        "# In pre_uninstall, $dir is the real version directory (the same one post_install sees as $original_dir), not current",
         "$xml = [xml](Get-Content -Raw \"$dir\\swift-installer-manifest.xml\" -Encoding utf8)",
         "$ver = $xml.BurnManifest.Registration.Version",
         "Remove-Path -Path @(\"$dir\\Runtimes\\usr\\bin\", \"$dir\\Toolchains\\$($ver)+Asserts\\usr\\bin\") -Global:$global",
