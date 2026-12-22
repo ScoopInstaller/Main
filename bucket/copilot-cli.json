@@ -6,6 +6,10 @@
         "identifier": "GitHub Copilot CLI License",
         "url": "https://github.com/github/copilot-cli/blob/main/LICENSE.md"
     },
+    "notes": [
+        "User data persistence (https://github.com/ScoopInstaller/Main/pull/8994) has been reverted for Copilot CLI 1.0.128/1.0.129.",
+        "If you installed either version, data may need to be moved back from \"$persist_dir\\data\" to \"$env:USERPROFILE\\.copilot\" and from \"$persist_dir\\cache\" to \"$env:LOCALAPPDATA\\copilot\"."
+    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/github/copilot-cli/releases/download/v1.0.129/copilot-win32-x64.zip",
@@ -16,27 +20,10 @@
             "hash": "38eafa7874dab54bb5558056cce5fb1c1247f7197f7aeef54d9f633ce874c8a0"
         }
     },
-    "post_install": [
-        "if ((Test-Path -LiteralPath \"$Env:USERPROFILE\\.copilot\") -and (-not (Test-Path -Path \"$persist_dir\\data\\*\"))) {",
-        "    Copy-Item -Path \"$Env:USERPROFILE\\.copilot\\*\" -Destination \"$persist_dir\\data\" -Force -Recurse -ErrorAction Stop | Out-Null",
-        "    Remove-Item -LiteralPath \"$Env:USERPROFILE\\.copilot\" -Force -Recurse",
-        "}",
-        "if ((Test-Path -LiteralPath \"$Env:LOCALAPPDATA\\copilot\") -and (-not (Test-Path -Path \"$persist_dir\\cache\\*\"))) {",
-        "    Copy-Item -Path \"$Env:LOCALAPPDATA\\copilot\\*\" -Exclude 'pkg' -Destination \"$persist_dir\\cache\" -Force -Recurse -ErrorAction Stop | Out-Null",
-        "    Remove-Item -LiteralPath \"$Env:LOCALAPPDATA\\copilot\" -Force -Recurse",
-        "}"
-    ],
     "env_set": {
-        "COPILOT_HOME": "$dir\\data",
-        "COPILOT_CACHE_HOME": "$dir\\cache",
         "COPILOT_AUTO_UPDATE": "false"
     },
     "bin": "copilot.exe",
-    "persist": [
-        "data",
-        "cache"
-    ],
-    "pre_uninstall": "Remove-Item -LiteralPath \"$persist_dir\\cache\\pkg\" -Force -Recurse -ErrorAction Ignore",
     "checkver": {
         "github": "https://github.com/github/copilot-cli"
     },
