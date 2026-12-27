@@ -1,0 +1,30 @@
+{
+    "version": "0.4.28",
+    "description": "A fast C23 and C++23 compiler with its own runtime and library.",
+    "homepage": "https://rysana.com/ftlc",
+    "license": {
+        "identifier": "MIT,Apache-2.0 WITH LLVM-exception",
+        "url": "https://raw.githubusercontent.com/rysana-os/ftlc/refs/heads/master/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/rysana-os/ftlc/releases/download/0.4.28/ftlc-x64-windows#/ftlc.exe",
+            "hash": "2c666f9048abde8be4886bdf8ddb9a7e3f00d90681a8db58f6032fcf817b3b47"
+        }
+    },
+    "bin": "ftlc.exe",
+    "checkver": {
+        "github": "https://github.com/rysana-os/ftlc"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/rysana-os/ftlc/releases/download/$version/ftlc-x64-windows#/ftlc.exe",
+                "hash": {
+                    "url": "$baseurl/checksums.txt",
+                    "regex": "$sha256\\s*ftlc-x64-windows"
+                }
+            }
+        }
+    }
+}
