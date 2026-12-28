@@ -1,12 +1,12 @@
 {
-    "version": "2.44.7",
+    "version": "2.44.8",
     "description": "Unified tool to manage AWS services",
     "homepage": "https://aws.amazon.com/cli/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://awscli.amazonaws.com/AWSCLIV2-2.44.7.msi",
-            "hash": "3ded51d4331558370a43ba94766c7eddff4b7063c1775a0578318cdff6e8cdca"
+            "url": "https://awscli.amazonaws.com/AWSCLIV2-2.44.8.msi",
+            "hash": "ae095b9a9e465fc890e0b5b4aa877a7c420e329058008065b66f6b2d897f765c"
         }
     },
     "extract_dir": "Amazon\\AWSCLIV2",
@@ -16,7 +16,8 @@
     ],
     "checkver": {
         "github": "https://api.github.com/repos/aws/aws-cli/tags",
-        "jsonpath": "$[0].name"
+        "jsonpath": "$[*].name",
+        "regex": "\"([\\d.]+)\""
     },
     "autoupdate": {
         "architecture": {
