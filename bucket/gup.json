@@ -1,0 +1,33 @@
+{
+    "version": "1.12.3",
+    "description": "Update, export and import binaries installed with 'go install'",
+    "homepage": "https://github.com/nao1215/gup",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nao1215/gup/releases/download/v1.12.3/gup_1.12.3_windows_amd64.zip",
+            "hash": "8617bf1d6aeb8fbaf815d0244625426c6b300ab77483839cbbbbc22bc360b667"
+        },
+        "arm64": {
+            "url": "https://github.com/nao1215/gup/releases/download/v1.12.3/gup_1.12.3_windows_arm64.zip",
+            "hash": "a0432c1f4b773d087b04d599a27f9e02dddbc9e612dcc1c1336bc747a94ecd57"
+        }
+    },
+    "bin": "gup.exe",
+    "checkver": {
+        "github": "https://github.com/nao1215/gup"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/nao1215/gup/releases/download/v$version/gup_$version_windows_amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/nao1215/gup/releases/download/v$version/gup_$version_windows_arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
+}
