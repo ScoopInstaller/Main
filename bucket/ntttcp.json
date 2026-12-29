@@ -1,0 +1,28 @@
+{
+    "version": "5.40",
+    "description": "Multithreaded network throughput measurement tool for Windows.",
+    "homepage": "https://github.com/microsoft/ntttcp",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/microsoft/ntttcp/releases/download/v5.40/ntttcp.exe",
+            "hash": "f66561d09af91305412fd60ca4b28d57c7b650035d3c1edcc00a57b079e2247e"
+        },
+        "arm64": {
+            "url": "https://github.com/microsoft/ntttcp/releases/download/v5.40/ntttcp_arm64.exe#/ntttcp.exe",
+            "hash": "24ca008277d57276abfc9eaa1ecd56e3a6c60c3d5fa051d31610cd91b8cfbcff"
+        }
+    },
+    "bin": "ntttcp.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/microsoft/ntttcp/releases/download/v$version/ntttcp.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/microsoft/ntttcp/releases/download/v$version/ntttcp_arm64.exe#/ntttcp.exe"
+            }
+        }
+    }
+}
