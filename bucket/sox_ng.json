@@ -1,0 +1,32 @@
+{
+    "version": "14.9.0.2",
+    "description": "The Swiss Army knife of sound processing utilities (maintained fork of SoX).",
+    "homepage": "https://codeberg.org/sox_ng/sox_ng",
+    "license": "GPL-2.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://codeberg.org/sox_ng/sox_ng/releases/download/sox_ng-14.9.0.2/sox_ng-14.9.0.2-win64-exe.zip",
+            "hash": "304794d61b268612bea0fff114815ff24491345e3f4a98a58743d21ade3076fb"
+        },
+        "32bit": {
+            "url": "https://codeberg.org/sox_ng/sox_ng/releases/download/sox_ng-14.9.0.2/sox_ng-14.9.0.2-win32-exe.zip",
+            "hash": "67ad98ecbd4bb7f3ff4010b3485f5edb7fcff75b0794d95ff0c9f981045af342"
+        }
+    },
+    "bin": "sox_ng.exe",
+    "checkver": {
+        "url": "https://codeberg.org/api/v1/repos/sox_ng/sox_ng/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "sox_ng-([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://codeberg.org/sox_ng/sox_ng/releases/download/sox_ng-$version/sox_ng-$version-win64-exe.zip"
+            },
+            "32bit": {
+                "url": "https://codeberg.org/sox_ng/sox_ng/releases/download/sox_ng-$version/sox_ng-$version-win32-exe.zip"
+            }
+        }
+    }
+}
