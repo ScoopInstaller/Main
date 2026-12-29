@@ -1,0 +1,35 @@
+{
+    "version": "0.25.1",
+    "description": "High-performance Rust-based Lua static analyzer and linter",
+    "homepage": "https://github.com/EmmyLuaLs/emmylua-analyzer-rust",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/EmmyLuaLs/emmylua-analyzer-rust/releases/download/0.25.1/emmylua_check-win32-x64.zip",
+            "hash": "577982e68d925972d8ae35f54b5f384ad77a84a2e31e340bd663d1efd2ef5983"
+        },
+        "32bit": {
+            "url": "https://github.com/EmmyLuaLs/emmylua-analyzer-rust/releases/download/0.25.1/emmylua_check-win32-ia32.zip",
+            "hash": "2e11ae342c4eb6abd0cb15c574235bc9cfea53ae19f491d701d62977d060a67c"
+        },
+        "arm64": {
+            "url": "https://github.com/EmmyLuaLs/emmylua-analyzer-rust/releases/download/0.25.1/emmylua_check-win32-arm64.zip",
+            "hash": "c3b2dd9ec8d8dc4982fc5f0fd12eaea4b370ab733a719acf2fade9f22c06e878"
+        }
+    },
+    "bin": "emmylua_check.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/EmmyLuaLs/emmylua-analyzer-rust/releases/download/$version/emmylua_check-win32-x64.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/EmmyLuaLs/emmylua-analyzer-rust/releases/download/$version/emmylua_check-win32-ia32.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/EmmyLuaLs/emmylua-analyzer-rust/releases/download/$version/emmylua_check-win32-arm64.zip"
+            }
+        }
+    }
+}
