@@ -15,23 +15,20 @@
     },
     "bin": "brush.exe",
     "checkver": {
-        "url": "https://github.com/reubeno/brush/releases",
-        "regex": "/releases/tag/brush-shell-v([\\d.]+)"
+        "github": "https://github.com/reubeno/brush",
+        "regex": "brush-shell-v([\\d.]+)"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/reubeno/brush/releases/download/brush-shell-v$version/brush-x86_64-pc-windows-msvc.zip",
-                "hash": {
-                    "url": "https://github.com/reubeno/brush/releases/download/brush-shell-v$version/brush-x86_64-pc-windows-msvc.sha256"
-                }
+                "url": "https://github.com/reubeno/brush/releases/download/brush-shell-v$version/brush-x86_64-pc-windows-msvc.zip"
             },
             "arm64": {
-                "url": "https://github.com/reubeno/brush/releases/download/brush-shell-v$version/brush-aarch64-pc-windows-msvc.zip",
-                "hash": {
-                    "url": "https://github.com/reubeno/brush/releases/download/brush-shell-v$version/brush-aarch64-pc-windows-msvc.sha256"
-                }
+                "url": "https://github.com/reubeno/brush/releases/download/brush-shell-v$version/brush-aarch64-pc-windows-msvc.zip"
             }
+        },
+        "hash": {
+            "url": "$baseurl/$basenameNoExt.sha256"
         }
     }
 }
