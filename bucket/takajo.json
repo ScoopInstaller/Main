@@ -1,0 +1,22 @@
+{
+    "version": "2.17.0",
+    "description": "An analyzer for Hayabusa JSONL output to aid blue teams in DFIR investigations",
+    "homepage": "https://github.com/Yamato-Security/takajo",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Yamato-Security/takajo/releases/download/v2.17.0/takajo-2.17.0-win-x64.zip",
+            "hash": "007518ee501fead8cee82cc584495b7b2cd186c67449e1ea45af0ab8442a1c35"
+        }
+    },
+    "pre_install": "Get-ChildItem -LiteralPath $dir -Filter \"takajo-*.exe\" | Select-Object -First 1 | Rename-Item -NewName \"takajo.exe\"",
+    "bin": "takajo.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Yamato-Security/takajo/releases/download/v$version/takajo-$version-win-x64.zip"
+            }
+        }
+    }
+}
