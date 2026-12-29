@@ -1,24 +1,28 @@
 {
-    "version": "1.6.2",
+    "version": "1.7.0",
     "description": "Tool and library to extract CAB files from InstallShield installers.",
     "homepage": "https://github.com/twogood/unshield",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://raw.githubusercontent.com/ScoopInstaller/Binary/master/unshield/unshield-1.6.2-x64.7z",
-            "hash": "662fefefc6988a3744ddc6b5b8d2e96ac21876d532f7d23a597c4ca797764a6b"
+            "url": "https://github.com/twogood/unshield/releases/download/1.7.0/unshield-1.7.0-windows-x64.zip",
+            "hash": "0a81b79e795cf1e3b39cd6533b82007ba70eeadde84b97a5835b2e6f090d9ace"
         },
         "32bit": {
-            "url": "https://raw.githubusercontent.com/ScoopInstaller/Binary/master/unshield/unshield-1.6.2-x86.7z",
-            "hash": "96eebfae4c6f81c67fb9dbd5b2108c8ab633cc140956354670b5298335cadad9"
-        },
-        "arm64": {
-            "url": "https://raw.githubusercontent.com/ScoopInstaller/Binary/master/unshield/unshield-1.6.2-arm64.7z",
-            "hash": "3adddf7ab87e302389918da07c42332f2bcd7afa13d5c9ddc8345b035f3dbce0"
+            "url": "https://github.com/twogood/unshield/releases/download/1.7.0/unshield-1.7.0-windows-x86.zip",
+            "hash": "09c7afd8ba218c92152ab3553ca24efd16298c2f322097d743b42cc4855beb88"
         }
     },
-    "bin": [
-        "unshield.exe",
-        "unshield-deobfuscate.exe"
-    ]
+    "bin": "unshield.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/twogood/unshield/releases/download/$version/unshield-$version-windows-x64.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/twogood/unshield/releases/download/$version/unshield-$version-windows-x86.zip"
+            }
+        }
+    }
 }
