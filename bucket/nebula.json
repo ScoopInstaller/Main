@@ -1,0 +1,31 @@
+{
+    "version": "1.12.0",
+    "description": "A scalable overlay networking tool with a focus on performance, simplicity and security",
+    "homepage": "https://github.com/slackhq/nebula",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/slackhq/nebula/releases/download/v1.12.0/nebula-windows-amd64.zip",
+            "hash": "a0eabdf9932a09db63b6f40206ffae101242b0070291bdadb54a00783b0e8826"
+        },
+        "arm64": {
+            "url": "https://github.com/slackhq/nebula/releases/download/v1.12.0/nebula-windows-arm64.zip",
+            "hash": "be86af8e011df7eef889534f24a7249b30d1da6a15a257cce3806a763c695e68"
+        }
+    },
+    "bin": [
+        "nebula.exe",
+        "nebula-cert.exe"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/slackhq/nebula/releases/download/v$version/nebula-windows-amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/slackhq/nebula/releases/download/v$version/nebula-windows-arm64.zip"
+            }
+        }
+    }
+}
