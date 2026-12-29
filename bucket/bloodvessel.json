@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "description": "Native container engine written in Blood: verifies OCI image artifacts by canonical SHA-256 digest + size, content-addressed store, re-hash on read, verified rootfs assembly. No daemon.",
+  "homepage": "https://github.com/z99wE/BloodVessel",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/z99wE/BloodVessel/releases/download/v0.1.0/bloodvessel-windows-x86_64.zip",
+      "hash": "719a97051f6598eec12bb28078d71c30bff57e4a7b5e148721ae486c51352bef",
+      "extract_dir": "win"
+    }
+  },
+  "bin": "bloodvessel.exe",
+  "checkver": {
+    "url": "https://www.npmjs.com/package/bloodvessel",
+    "re": "\"version\":\\s*\"([0-9.]+)\""
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/z99wE/BloodVessel/releases/download/v$version/bloodvessel-windows-x86_64.zip"
+      }
+    }
+  }
+}
