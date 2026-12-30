@@ -1,21 +1,27 @@
 {
-    "version": "7.57.05",
+    "version": "7.57.06",
     "description": "Command line tool for Google Workspace admins to manage domain and user settings",
-    "homepage": "https://github.com/GAM-team/GAM",
+    "homepage": "https://github.com/GAM-team/GAM/wiki",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/GAM-team/GAM/releases/download/v7.57.05/gam-7.57.05-windows-x86_64.zip",
-            "hash": "18907d52b92faea07e2915d840c39d24de02ccfd9e1fc9995c38f8f9bcad21e8"
+            "url": "https://github.com/GAM-team/GAM/releases/download/v7.57.06/gam-7.57.06-windows-x86_64.zip",
+            "hash": "8dd61c0a70166a4c654590cee51a3c208d9af6720082f83203cdc49b64e3f8d7"
         },
         "arm64": {
-            "url": "https://github.com/GAM-team/GAM/releases/download/v7.57.05/gam-7.57.05-windows-arm64.zip",
-            "hash": "7a1e8d2d79c7b118b3209e0b0861d7312b86ca1bab7f364dcf5be0a6b66c4ca7"
+            "url": "https://github.com/GAM-team/GAM/releases/download/v7.57.06/gam-7.57.06-windows-arm64.zip",
+            "hash": "38a393090d2a87164d6d6e86c57c17d1c076fe87e9d56eaba84a6b12dabbf8d1"
         }
     },
     "extract_dir": "gam7",
+    "env_set": {
+        "GAMCFGDIR": "$persist_dir\\config"
+    },
     "bin": "gam.exe",
-    "checkver": "github",
+    "persist": "config",
+    "checkver": {
+        "github": "https://github.com/GAM-team/GAM"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
@@ -24,6 +30,7 @@
             "arm64": {
                 "url": "https://github.com/GAM-team/GAM/releases/download/v$version/gam-$version-windows-arm64.zip"
             }
-        }
+        },
+        "extract_dir": "gam$majorVersion"
     }
 }
