@@ -1,0 +1,41 @@
+{
+    "version": "2.4.2",
+    "description": "A Simple ACME Client (fork of win-acme)",
+    "homepage": "https://simple-acme.com/",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/simple-acme/simple-acme/releases/download/v2.4.2/simple-acme.v2.4.2.2566.win-x64.trimmed.zip",
+            "hash": "364db6eaf7b4886c3101906a64a9c4da2feff5d5e46813445cf3a67d9652c527"
+        },
+        "32bit": {
+            "url": "https://github.com/simple-acme/simple-acme/releases/download/v2.4.2/simple-acme.v2.4.2.2566.win-x86.trimmed.zip",
+            "hash": "33e7b0a9f0c8e873d159a9112356fc9c23f5b4f4b2df88f80a9c29b92aa54563"
+        },
+        "arm64": {
+            "url": "https://github.com/simple-acme/simple-acme/releases/download/v2.4.2/simple-acme.v2.4.2.2566.win-arm64.trimmed.zip",
+            "hash": "f25d3495721cd329c8fe0c75058cab86e2e9fdc9ab921f33a79d016a98eb8919"
+        }
+    },
+    "pre_install": "if (!(Test-Path \"$persist_dir\\settings.json\")) { Copy-Item \"$dir\\settings_default.json\" \"$dir\\settings.json\" }",
+    "bin": "wacs.exe",
+    "persist": "settings.json",
+    "checkver": {
+        "github": "https://api.github.com/repos/simple-acme/simple-acme/releases/latest",
+        "jsonpath": "$..browser_download_url",
+        "regex": "/releases/download/v([\\d.]+)/simple-acme.v(?<build>[\\d.]+).win-"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/simple-acme/simple-acme/releases/download/v$version/simple-acme.v$matchBuild.win-x64.trimmed.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/simple-acme/simple-acme/releases/download/v$version/simple-acme.v$matchBuild.win-x86.trimmed.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/simple-acme/simple-acme/releases/download/v$version/simple-acme.v$matchBuild.win-arm64.trimmed.zip"
+            }
+        }
+    }
+}

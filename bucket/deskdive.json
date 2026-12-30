@@ -1,0 +1,30 @@
+{
+    "version": "0.5.2",
+    "description": "An open-source alternative to OpenAI Skydive that lets any AI model observe and control your desktop through a native MCP server.",
+    "homepage": "https://lymvista.github.io/DeskDive/",
+    "license": "Apache-2.0|MIT",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/lymvista/DeskDive/releases/download/v0.5.2/deskdive-x86_64-pc-windows-msvc.zip",
+            "hash": "87f4403df4c82e10c890abe1c32ebd64fa3e3fb4b57b97002eb52a923bbed8b1"
+        }
+    },
+    "bin": "deskdive.exe",
+    "checkver": {
+        "github": "https://github.com/lymvista/DeskDive"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/lymvista/DeskDive/releases/download/v$version/deskdive-x86_64-pc-windows-msvc.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS",
+            "regex": "$sha256\\s+$basename"
+        }
+    }
+}

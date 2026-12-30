@@ -1,18 +1,39 @@
 {
-    "version": "0.12.1",
+    "version": "0.12.11",
     "description": "Maintain consistent coding styles for multiple developers working on the same project across various editors and IDEs.",
     "homepage": "https://editorconfig.org/",
     "license": "MIT",
-    "url": "https://downloads.sourceforge.net/project/editorconfig/EditorConfig-C-Core/0.12.1/binary-Windows/editorconfig-0.12.1-Windows-x86.zip",
-    "hash": "sha1:7c44b819690baec3de22edc0c9f7eb21dc0a7850",
-    "extract_dir": "editorconfig-0.12.1-Windows-x86",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/editorconfig/editorconfig-core-c/releases/download/v0.12.11/editorconfig-core-c_0ba157ef_x64.zip",
+            "hash": "dc3a7b1eee449bc9d0b9cc08bf61bc7434b1a7f9fe4f593f9bf979d5d38f5e0a"
+        },
+        "32bit": {
+            "url": "https://github.com/editorconfig/editorconfig-core-c/releases/download/v0.12.11/editorconfig-core-c_0ba157ef_x86.zip",
+            "hash": "9475a5667f1cd8ccf810fe7849660b27a3bb438656c851806bd0218b7d59e5c1"
+        },
+        "arm64": {
+            "url": "https://github.com/editorconfig/editorconfig-core-c/releases/download/v0.12.11/editorconfig-core-c_0ba157ef_arm64.zip",
+            "hash": "7abc507bb3600234c77fe24ab90aed0c9332d8b42e5b7b4ea9614986c91c21b0"
+        }
+    },
     "bin": "bin\\editorconfig.exe",
     "checkver": {
-        "url": "https://sourceforge.net/projects/editorconfig/rss?path=/EditorConfig-C-Core",
-        "regex": "([\\d.]+)/binary-Windows"
+        "github": "https://api.github.com/repos/editorconfig/editorconfig-core-c/releases/latest",
+        "jsonpath": "$..browser_download_url",
+        "regex": "/download/v([\\d.]+)/editorconfig-core-c_(?<commit>[0-9a-f]+)_x64\\.zip"
     },
     "autoupdate": {
-        "url": "https://downloads.sourceforge.net/project/editorconfig/EditorConfig-C-Core/$version/binary-Windows/editorconfig-$version-Windows-x86.zip",
-        "extract_dir": "editorconfig-$version-Windows-x86"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/editorconfig/editorconfig-core-c/releases/download/v$version/editorconfig-core-c_$matchCommit_x64.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/editorconfig/editorconfig-core-c/releases/download/v$version/editorconfig-core-c_$matchCommit_x86.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/editorconfig/editorconfig-core-c/releases/download/v$version/editorconfig-core-c_$matchCommit_arm64.zip"
+            }
+        }
     }
 }

@@ -1,0 +1,31 @@
+{
+    "version": "0.3.2",
+    "description": "Podlet generates Podman Quadlet files from a Podman command, compose file, or existing object.",
+    "homepage": "https://github.com/containers/podlet",
+    "license": "MPL-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/containers/podlet/releases/download/v0.3.2/podlet-x86_64-pc-windows-msvc.zip",
+            "hash": "sha256:54505b2c9cf356e5a3cc00381225786fa864730ca87666453aa0e3b1ca983ae8"
+        },
+        "arm64": {
+            "url": "https://github.com/containers/podlet/releases/download/v0.3.2/podlet-aarch64-pc-windows-msvc.zip",
+            "hash": "sha256:50d23f81789b2ffd22367432507ea245e5115694dea9ab9d2ec4ce596d57bc5b"
+        }
+    },
+    "bin": "podlet.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/containers/podlet/releases/download/v$version/podlet-x86_64-pc-windows-msvc.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/containers/podlet/releases/download/v$version/podlet-aarch64-pc-windows-msvc.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/sha256.sum"
+        }
+    }
+}

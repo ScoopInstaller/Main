@@ -4,11 +4,11 @@
     "homepage": "https://doc.qt.io/qtinstallerframework/ifw-overview.html",
     "license": {
         "identifier": "GPL-3.0-only,Qt Company GPL Exception 1.0",
-        "url": "https://code.qt.io/cgit/installer-framework/installer-framework.git/tree/LICENSE.GPL3-EXCEPT"
+        "url": "https://code.qt.io/cgit/installer-framework/installer-framework.git/tree/LICENSES/Qt-GPL-exception-1.0.txt"
     },
     "architecture": {
         "64bit": {
-            "url": "https://download.qt.io/official_releases/qt-installer-framework/4.8.1/QtInstallerFramework-windows-x64-4.8.1.exe#/dl.7z",
+            "url": "https://download.qt.io/archive/qt-installer-framework/4.8.1/QtInstallerFramework-windows-x64-4.8.1.exe#/dl.7z",
             "hash": "b0a7c6816dfaff7d571c9e5350fc08952f12022be87a28f6d8d36a78428c6210"
         }
     },
@@ -30,25 +30,10 @@
             "qtifw-repogen"
         ]
     ],
-    "checkver": {
-        "url": "https://download.qt.io/official_releases/qt-installer-framework/",
-        "script": [
-            "$base = 'https://download.qt.io/official_releases/qt-installer-framework'",
-            "$versions = [regex]::Matches($page, 'href=\"([\\d.]+)/\"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object { [version]$_ } -Descending -Unique",
-            "foreach ($version in $versions) {",
-            "    $release = Invoke-WebRequest \"$base/$version/\" -UseBasicParsing",
-            "    if ($release.Content -match 'href=\"QtInstallerFramework-windows-x64-([\\d.]+)\\.exe\"') {",
-            "        $Matches[1]",
-            "        break",
-            "    }",
-            "}"
-        ],
-        "regex": "^([\\d.]+)$"
-    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://download.qt.io/official_releases/qt-installer-framework/$version/QtInstallerFramework-windows-x64-$version.exe#/dl.7z"
+                "url": "https://download.qt.io/archive/qt-installer-framework/$version/QtInstallerFramework-windows-x64-$version.exe#/dl.7z"
             }
         },
         "hash": {

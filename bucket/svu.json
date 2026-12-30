@@ -1,0 +1,32 @@
+{
+    "version": "3.4.4",
+    "description": "semantic version utility (svu) is a small helper for release scripts and workflows.",
+    "homepage": "https://github.com/caarlos0/svu",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/caarlos0/svu/releases/download/v3.4.4/svu_3.4.4_windows_amd64.zip",
+            "hash": "4fdb3dbed32d7d1b77c27efbe577265e14e7cec0042727260a0a79240b034a64"
+        },
+        "arm64": {
+            "url": "https://github.com/caarlos0/svu/releases/download/v3.4.4/svu_3.4.4_windows_arm64.zip",
+            "hash": "f77ff81d7c1a1aded6c6a6ef98e566c06ffc732f3c03db4072e8fffc894b524f"
+        }
+    },
+    "bin": "svu.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/caarlos0/svu/releases/download/v$version/svu_$version_windows_amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/caarlos0/svu/releases/download/v$version/svu_$version_windows_arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt",
+            "regex": "$sha256\\s+$basename"
+        }
+    }
+}

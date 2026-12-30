@@ -1,33 +1,33 @@
 {
-    "version": "4.1.1-5",
+    "version": "4.1.1-6",
     "description": "Encode input data in a QR Code symbol",
     "homepage": "https://fukuchi.org/works/qrencode/",
     "license": "LGPL-2.1-only",
     "architecture": {
         "64bit": {
             "url": [
-                "https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-qrencode-4.1.1-5-any.pkg.tar.zst",
-                "https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-libwinpthread-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst",
-                "https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-libpng-1.6.59-2-any.pkg.tar.zst",
-                "https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-zlib-1.4-2-any.pkg.tar.zst"
+                "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-qrencode-4.1.1-6-any.pkg.tar.zst",
+                "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r777.g38da246f8-2-any.pkg.tar.zst",
+                "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libpng-1.6.59-2-any.pkg.tar.zst",
+                "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zlib-1.4-3-any.pkg.tar.zst"
             ],
             "hash": [
-                "c82c176ede670801bdfa6ec9c4fbdad15bc7ab62bfe21b826b431097521fdae8",
-                "942a62a3ecafbb4f5a80016685a0e3002a8de903012eed49c213e4f5b693668a",
-                "8cf4e17ed9f592d23a5d1f1f8875c6a8da42eaf7772a997908565e94131cfc20",
-                "2a065fb3311d6c08bd2c7431a092b912ade08a83954474e06ea4eb0479d908cd"
+                "4e1412670cdfc339d9861e5c905ffb396876de93eb85f132f1d1877c72d59968",
+                "521ff237e112e56378d0a29457e88dabdccc1d8d1718d26cd813ab22e25ea875",
+                "6cc296f5029220e1a226c4bc50294212b20ab8fcabeb00b5a002667f4a882edc",
+                "6fdf77245cf360cb487e5494178092fc6108fdc6271f8c058af84cf679be9356"
             ],
             "extract_dir": [
-                "mingw64",
-                "mingw64",
-                "mingw64",
-                "mingw64"
+                "ucrt64",
+                "ucrt64",
+                "ucrt64",
+                "ucrt64"
             ]
         }
     },
     "pre_install": [
         "$keep_files = @(\"$dir\\bin\\qrencode.exe\",",
-        "                \"$dir\\bin\\libqrencode.dll\",",
+        "                \"$dir\\bin\\libqrencode-4.dll\",",
         "                \"$dir\\bin\\libwinpthread-1.dll\",",
         "                \"$dir\\bin\\libpng16-16.dll\",",
         "                \"$dir\\bin\\zlib1.dll\",",
@@ -68,10 +68,10 @@
         "architecture": {
             "64bit": {
                 "url": [
-                    "https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-qrencode-$matchVersion-any.pkg.tar.zst",
-                    "https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-libwinpthread-$matchLibwinpthreadversion-any.pkg.tar.zst",
-                    "https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-libpng-$matchLibpngversion-any.pkg.tar.zst",
-                    "https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-zlib-$matchZlibversion-any.pkg.tar.zst"
+                    "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-qrencode-$matchVersion-any.pkg.tar.zst",
+                    "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwinpthread-$matchLibwinpthreadversion-any.pkg.tar.zst",
+                    "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libpng-$matchLibpngversion-any.pkg.tar.zst",
+                    "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zlib-$matchZlibversion-any.pkg.tar.zst"
                 ]
             }
         }

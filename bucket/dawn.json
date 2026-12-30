@@ -1,0 +1,31 @@
+{
+    "version": "0.1.3",
+    "description": "A distraction-free writing environment with live markdown rendering.",
+    "homepage": "https://github.com/andrewmd5/dawn",
+    "license": "MIT",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/andrewmd5/dawn/releases/download/v0.1.3/dawn-windows-x64.zip",
+            "hash": "39953d5b1283fe2096a648eb4294d72fd1aaadbdcf91b313e5d5779d9afa5c21"
+        },
+        "arm64": {
+            "url": "https://github.com/andrewmd5/dawn/releases/download/v0.1.3/dawn-windows-arm64.zip",
+            "hash": "dc002dbb1a7d8b70c9346677ed4c4af17d33326e4c8462e006afdd3f155f63fa"
+        }
+    },
+    "bin": "dawn.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/andrewmd5/dawn/releases/download/v$version/dawn-windows-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/andrewmd5/dawn/releases/download/v$version/dawn-windows-arm64.zip"
+            }
+        }
+    }
+}

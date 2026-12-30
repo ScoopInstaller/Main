@@ -1,0 +1,36 @@
+{
+    "version": "28.2",
+    "description": "Reference node for the Nano (XNO) cryptocurrency: daemon, command-line interface and RPC server",
+    "homepage": "https://nano.org",
+    "license": "BSD-3-Clause",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nanocurrency/nano-node/releases/download/V28.2/nano-node-V28.2-win64.zip",
+            "hash": "f171251170bd3def638b1b867134b01c13addeb7e614f4a82b0204dabf2e65ca",
+            "extract_dir": "nano-node-28.2.0-win64"
+        }
+    },
+    "post_install": "Remove-Item \"$dir\\vc_redist.*.exe\" -Force -ErrorAction Ignore",
+    "bin": [
+        "nano_node.exe",
+        "nano_rpc.exe"
+    ],
+    "checkver": {
+        "github": "https://github.com/nanocurrency/nano-node"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/nanocurrency/nano-node/releases/download/V$version/nano-node-V$version-win64.zip",
+                "extract_dir": "nano-node-$version.0-win64"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256",
+            "regex": "$sha256"
+        }
+    }
+}

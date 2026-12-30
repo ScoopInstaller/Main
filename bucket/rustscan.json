@@ -1,5 +1,5 @@
 {
-    "version": "2.4.1",
+    "version": "4.0.1",
     "description": "Extremely fast port scanner powered by Rust with automatic Nmap integration.",
     "homepage": "https://github.com/bee-san/RustScan",
     "license": "GPL-3.0-or-later",
@@ -8,8 +8,16 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/bee-san/RustScan/releases/download/2.4.1/x86_64-windows-rustscan.exe.zip",
-            "hash": "e26c16f3adccb3c9dd737068941d1de850939b80193c5156218079582f5a7685"
+            "url": "https://github.com/bee-san/RustScan/releases/download/4.0.1/x86_64-windows-rustscan.zip",
+            "hash": "1ed964316435aeb04b2ff18f29bacc819762103ee2b2e88ded048cbc103201af"
+        },
+        "32bit": {
+            "url": "https://github.com/bee-san/RustScan/releases/download/4.0.1/x86-windows-rustscan.zip",
+            "hash": "83b8c7827969f70546b9a9f20dbd73badf703613349bb64d4ae2625d38ee70b9"
+        },
+        "arm64": {
+            "url": "https://github.com/bee-san/RustScan/releases/download/4.0.1/aarch64-windows-rustscan.zip",
+            "hash": "0927e3a8da35007eccc46e0aa5ace07fadc0bb868b5caa60b7ff0b9c61d064ca"
         }
     },
     "bin": "rustscan.exe",
@@ -17,8 +25,17 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/bee-san/RustScan/releases/download/$version/x86_64-windows-rustscan.exe.zip"
+                "url": "https://github.com/bee-san/RustScan/releases/download/$version/x86_64-windows-rustscan.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/bee-san/RustScan/releases/download/$version/x86-windows-rustscan.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/bee-san/RustScan/releases/download/$version/aarch64-windows-rustscan.zip"
             }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS"
         }
     }
 }

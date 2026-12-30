@@ -1,0 +1,37 @@
+{
+    "version": "1.42.0",
+    "description": "Factory's terminal-based AI coding agent",
+    "homepage": "https://docs.factory.com/droid-cli/overview",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://factory.com/legal/terms-individual"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://downloads.factory.ai/factory-cli/releases/1.42.0/windows/x64/droid.exe",
+            "hash": "cc6cd2def4d71097b60de7598259db861fd36bee05b64d118d33941fe32a51dc"
+        },
+        "arm64": {
+            "url": "https://downloads.factory.ai/factory-cli/releases/1.42.0/windows/arm64/droid.exe",
+            "hash": "77c232f318289f870c0d16594f3ee312a91164106115d313742340e1c55559ac"
+        }
+    },
+    "bin": "droid.exe",
+    "checkver": {
+        "url": "https://app.factory.ai/cli/windows",
+        "regex": "\\$version = \\\"([0-9.]+)\\\""
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://downloads.factory.ai/factory-cli/releases/$version/windows/x64/droid.exe"
+            },
+            "arm64": {
+                "url": "https://downloads.factory.ai/factory-cli/releases/$version/windows/arm64/droid.exe"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
