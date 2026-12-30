@@ -1,0 +1,36 @@
+{
+    "version": "7.57.06",
+    "description": "Command line tool for Google Workspace admins to manage domain and user settings",
+    "homepage": "https://github.com/GAM-team/GAM/wiki",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/GAM-team/GAM/releases/download/v7.57.06/gam-7.57.06-windows-x86_64.zip",
+            "hash": "8dd61c0a70166a4c654590cee51a3c208d9af6720082f83203cdc49b64e3f8d7"
+        },
+        "arm64": {
+            "url": "https://github.com/GAM-team/GAM/releases/download/v7.57.06/gam-7.57.06-windows-arm64.zip",
+            "hash": "38a393090d2a87164d6d6e86c57c17d1c076fe87e9d56eaba84a6b12dabbf8d1"
+        }
+    },
+    "extract_dir": "gam7",
+    "env_set": {
+        "GAMCFGDIR": "$persist_dir\\config"
+    },
+    "bin": "gam.exe",
+    "persist": "config",
+    "checkver": {
+        "github": "https://github.com/GAM-team/GAM"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/GAM-team/GAM/releases/download/v$version/gam-$version-windows-x86_64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/GAM-team/GAM/releases/download/v$version/gam-$version-windows-arm64.zip"
+            }
+        },
+        "extract_dir": "gam$majorVersion"
+    }
+}
