@@ -1,4 +1,5 @@
 {
+    "##": "Exposes the bin directory on PATH instead of shimming so sbt.bat can be invoked by sbt and third-party tools",
     "version": "2.1.4",
     "description": "A build tool for Scala, Java, and more",
     "homepage": "https://www.scala-sbt.org",
@@ -10,10 +11,10 @@
         }
     },
     "extract_dir": "sbt",
+    "env_add_path": "bin",
     "env_set": {
         "SBT_HOME": "$dir"
     },
-    "bin": "bin\\sbt.bat",
     "persist": "conf",
     "checkver": {
         "github": "https://github.com/sbt/sbt"
