@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "description": "IHUI AI Coding Agent CLI — 对标 Claude Code / Codex",
+  "homepage": "https://github.com/IHUI-INF-AI/IHUI-AI",
+  "license": "MIT",
+  "notes": "运行 'ihui --help' 查看完整命令列表。配置 API key:设置环境变量 IHUI_API_KEY,或先跑 'ihui settings init' 生成 ~/.ihui/settings.json 后编辑 apiKey 字段(REPL 内也可用 '/config set apiKey <your-key>')。",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/IHUI-INF-AI/IHUI-AI/releases/download/cli-v1.0.0/ihui-windows-x64.zip",
+      "hash": "82dc6fdc068db36470f9c076f01c534d7bfd62bf02f28cabc6fd30b2c1670fb9"
+    },
+    "arm64": {
+      "url": "https://github.com/IHUI-INF-AI/IHUI-AI/releases/download/cli-v1.0.0/ihui-windows-arm64.zip",
+      "hash": "710ce387510f50893d851dafe5c2f2c2e86fb7e29e00ffc29777c805867f38e0"
+    }
+  },
+  "bin": "ihui.exe",
+  "shortcuts": [
+    [
+      "ihui.exe",
+      "IHUI AI CLI"
+    ]
+  ],
+  "checkver": {
+    "url": "https://api.github.com/repos/IHUI-INF-AI/IHUI-AI/releases",
+    "jsonpath": "$..tag_name",
+    "regex": "cli-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/IHUI-INF-AI/IHUI-AI/releases/download/cli-v$version/ihui-windows-x64.zip"
+      },
+      "arm64": {
+        "url": "https://github.com/IHUI-INF-AI/IHUI-AI/releases/download/cli-v$version/ihui-windows-arm64.zip"
+      }
+    }
+  }
+}
